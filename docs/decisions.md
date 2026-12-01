@@ -61,7 +61,7 @@ The ontology separates `Announcement`, `AvailabilityStatement`, `PriceStatement`
 statements, never overwrites. Context change sets and curation policies are the review gate.
 
 ## D8. Language and IaC
-**Status:** Proposed. Needs the user's call.
+**Status:** Accepted.
 
-Proposal: **Python** for ingestion, the MCP server and evaluation (it matches the MCP Python SDK v2 and Strands), and **AWS CDK in
+Use **Python** for ingestion, the MCP server and evaluation (it matches the MCP Python SDK v2 and Strands), and **AWS CDK in
 Python** for infrastructure, so it's one language for contributors.

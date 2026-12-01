@@ -218,7 +218,6 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 
 | Decision | Blocks | Default if nobody objects |
 |---|---|---|
-| D8 language and IaC | F0 | Python plus CDK (Python) |
 | F7 runtime | F7 | AgentCore Runtime behind the Gateway |
 | Public hosted demo vs. deploy-it-yourself only | F7 announcement | Deploy-it-yourself; hosted demo after terms review |
 | Corpus time window | F1 | re:Invent 2026 week (Nov 30 – Dec 4), plus pre:Invent launches from Nov 17 |

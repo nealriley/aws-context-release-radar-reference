@@ -1,0 +1,52 @@
+name: Foundations
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  foundations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files for private values
+        run: python3 scripts/check_public_files.py
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: uv sync --locked
+      - run: npm ci
+      - run: uv run --locked ruff check .
+      - run: uv run --locked pytest
+      - run: npx --no-install cdk synth --no-lookups --quiet
+      - name: Synthesize and verify the budget alert
+        run: |
+          subscriber="ci-subscriber$(printf '\100')example.invalid"
+          npx --no-install cdk synth Guardrails --no-lookups --quiet \
+            -c "budgetEmail=$subscriber" -c budgetUsd=25
+          python3 - "$subscriber" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          template = json.loads(Path("cdk.out/Guardrails.template.json").read_text())
+          budget, = (
+              resource["Properties"]
+              for resource in template["Resources"].values()
+              if resource["Type"] == "AWS::Budgets::Budget"
+          )
+          alert, = budget["NotificationsWithSubscribers"]
+          assert budget["Budget"]["BudgetLimit"] == {"Amount": 25, "Unit": "USD"}
+          assert budget["Budget"]["TimeUnit"] == "MONTHLY"
+          assert alert["Notification"]["Threshold"] == 80
+          assert alert["Subscribers"] == [{"Address": sys.argv[1], "SubscriptionType": "EMAIL"}]
+          assert {"Key": "project", "Value": "managed-context"} in budget["ResourceTags"]
+          PY

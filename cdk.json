@@ -1,0 +1,3 @@
+{
+  "app": "uv run --locked python infra/app.py"
+}
