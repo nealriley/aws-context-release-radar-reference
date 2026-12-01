@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release Radar source registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_date", "announcement_window", "roundup_watch", "sources", "services", "announcements", "source_disagreements"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "snapshot_date": {"type": "string", "format": "date"},
+    "announcement_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"type": "string", "format": "date"},
+        "end": {"type": "string", "format": "date"}
+      }
+    },
+    "roundup_watch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "checked_on", "http_status"],
+      "properties": {
+        "url": {"$ref": "#/$defs/url"},
+        "checked_on": {"type": "string", "format": "date"},
+        "http_status": {"enum": [200, 404]},
+        "source": {"$ref": "#/$defs/id"}
+      },
+      "if": {"properties": {"http_status": {"const": 200}}},
+      "then": {"required": ["source"]},
+      "else": {"not": {"required": ["source"]}}
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/source"}
+    },
+    "services": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/service"}
+    },
+    "announcements": {
+      "type": "object",
+      "minProperties": 50,
+      "maxProperties": 100,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/announcement"}
+    },
+    "source_disagreements": {
+      "type": "object",
+      "minProperties": 5,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/disagreement"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "region": {"type": "string", "pattern": "^[a-z]{2,4}(?:-[a-z]+)+-[0-9]+$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url", "fetch_method", "license_class", "version_signal", "services"],
+      "properties": {
+        "type": {"enum": ["whats_new_directory", "whats_new_post", "event_briefing", "news_blog_feed", "news_blog_post", "documentation", "price_list_index", "price_list_offer", "regional_table", "ssm_catalog"]},
+        "url": {"$ref": "#/$defs/url"},
+        "fetch_method": {"enum": ["json", "whats_new_json_item", "html_json_ld", "html", "rss", "markdown", "ssm"]},
+        "license_class": {"enum": ["aws_site_terms", "aboutamazon_restricted", "regional_table_restricted", "aws_service_metadata", "aws_docs_cc_by_sa_4"]},
+        "version_signal": {"enum": ["dateUpdated", "dateModified", "pubDate", "publicationDate", "version", "last_modified_or_sha256", "etag_last_modified_or_sha256", "parameter_version"]},
+        "services": {"$ref": "#/$defs/ids"},
+        "discovered_via": {"$ref": "#/$defs/id"},
+        "published_at": {"type": "string", "format": "date-time"},
+        "upstream_id": {"type": "string", "pattern": "^whats-new-v2#[a-z0-9-]+$"},
+        "upstream_version": {"type": "string", "format": "date-time"},
+        "minimum_fetch_interval_seconds": {"type": "integer", "minimum": 1},
+        "parameter_path": {"type": "string", "pattern": "^/aws/service/global-infrastructure/"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "whats_new_post"}}},
+          "then": {"required": ["discovered_via", "published_at", "upstream_id", "upstream_version"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "documentation"}}},
+          "then": {"properties": {"url": {"pattern": "^https://docs[.]aws[.]amazon[.]com/[^?#]+[.]md$"}, "fetch_method": {"const": "markdown"}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "ssm_catalog"}}},
+          "then": {"required": ["parameter_path"], "properties": {"fetch_method": {"const": "ssm"}}}
+        }
+      ]
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "dependentRequired": {"pricing_offer": ["pricing_source"], "pricing_source": ["pricing_offer"]},
+      "properties": {
+        "pricing_offer": {"type": "string", "pattern": "^[A-Za-z0-9]+$"},
+        "pricing_source": {"$ref": "#/$defs/id"},
+        "regional_service_code": {"$ref": "#/$defs/id"},
+        "regional_table_name": {"type": "string", "minLength": 1}
+      }
+    },
+    "announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["announcement_source", "services", "release_status", "pricing_signal", "region_examples", "docs"],
+      "properties": {
+        "announcement_source": {"$ref": "#/$defs/id"},
+        "services": {"$ref": "#/$defs/ids", "minItems": 1},
+        "release_status": {"enum": ["ga", "preview", "mixed", "unclassified"]},
+        "pricing_signal": {"enum": ["explicit_no_additional_charge", "explicit_charges", "unclassified"]},
+        "region_examples": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/region"}},
+        "docs": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "disagreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["announcement", "service", "kind", "evidence"],
+      "properties": {
+        "announcement": {"$ref": "#/$defs/id"},
+        "service": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["catalog_gap", "catalog_scope_difference"]},
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "finding"],
+            "properties": {
+              "source": {"$ref": "#/$defs/id"},
+              "finding": {"enum": ["reported_available", "reported_ga", "offer_listed", "offer_entry_absent", "service_entry_absent", "region_listed", "region_entry_absent"]},
+              "region": {"$ref": "#/$defs/region"},
+              "service_code": {"$ref": "#/$defs/id"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
