@@ -1,5 +1,7 @@
 # F1 Source registry and corpus scoping
 
+[Pull request #2](https://github.com/nealriley/aws-context-release-radar-reference/pull/2)
+
 - [x] Define the registry schema and validate it and its references in CI.
 - [x] Seed the registry with the briefing, What's New directory and re:Invent News Blog feed.
 - [x] Curate 60 announcements spanning GA, preview, European and non-European availability, and both explicit charges and no additional charges.

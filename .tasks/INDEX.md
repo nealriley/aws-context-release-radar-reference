@@ -35,7 +35,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 | ID | Family | Depends on | Status | Claimed by |
 |---|---|---|---|---|
 | F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | done | Codespace, 2026-12-01 |
-| F1 | Source registry and corpus scoping | F0 | in-progress | Codespace, 2026-12-01 |
+| F1 | Source registry and corpus scoping | F0 | done | Codespace, 2026-12-01 |
 | F2 | Document ingestion pipeline (to S3) | F0, F1 | todo | |
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | todo | |
 | F4 | Ontology | F0 (can start now) | todo | |
@@ -75,14 +75,14 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F1. Source registry and corpus scoping
 **Outcome:** a committed, machine-readable registry defining exactly which sources and announcements are in the POC corpus.
 
-- [ ] Registry schema (YAML/JSON): source type, URL, fetch method, licence class, version signal, linked service(s).
+- [x] Registry schema (YAML/JSON): source type, URL, fetch method, licence class, version signal, linked service(s).
       Sources are first-class entities (spec §9).
-- [ ] Seed it from the re:Invent 2026 news briefing (aboutamazon), What's New `whats-new-v2` for the re:Invent window,
+- [x] Seed it from the re:Invent 2026 news briefing (aboutamazon), What's New `whats-new-v2` for the re:Invent window,
       and the News Blog re:Invent category feed.
-- [ ] Select 50–100 announcements. Selection criteria: mix of GA and preview; EU and non-EU; priced and unpriced; at least
+- [x] Select 50–100 announcements. Selection criteria: mix of GA and preview; EU and non-EU; priced and unpriced; at least
       5 with known source disagreements (e.g. AWS Context, AWS Assurance).
-- [ ] For each announcement, link the docs pages (`.md`), pricing offer code and regional-availability service code where they exist.
-- [ ] Watch for the "Top announcements of re:Invent 2026" roundup post and add it when published.
+- [x] For each announcement, link the docs pages (`.md`), pricing offer code and regional-availability service code where they exist.
+- [x] Check the "Top announcements of re:Invent 2026" roundup post and record its status. Add it on a refresh once published.
 
 **Done when:** `registry/` validates against its schema in CI and lists 50–100 announcements with links. It contains **URLs and metadata only, no content.**
 
