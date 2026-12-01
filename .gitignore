@@ -1,0 +1,35 @@
+# Local-only references and private notes (never commit)
+.local-ref/
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+.aws/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / CDK
+node_modules/
+cdk.out/
+cdk.context.json
+
+# Corpus and build artefacts (the corpus lives in S3, not git)
+data/raw/
+data/cache/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
