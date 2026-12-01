@@ -32,5 +32,5 @@ knowledge graph built on AWS Context, Bedrock Managed Knowledge Base, S3 Tables 
 
 ## Working conventions
 - Region `us-east-1` unless told otherwise. Use the default AWS profile; `readonly` exists for safe exploration.
-- Python for code. Infrastructure language is still open (see D8).
+- Python for code. Use AWS CDK in Python for infrastructure (see D8).
 - Ask before creating billable AWS resources, and tag everything with `project=managed-context`.

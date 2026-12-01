@@ -1,0 +1,33 @@
+import os
+from math import isfinite
+
+from aws_cdk import App, Environment, Stack, Tags
+from budget import MonthlyBudget
+
+
+def main():
+    app = App()
+    environment = Environment(account=os.getenv("CDK_DEFAULT_ACCOUNT"), region="us-east-1")
+    for name in ("Storage", "Knowledge", "Service", "Edge"):
+        Stack(app, name, env=environment)
+
+    email = app.node.try_get_context("budgetEmail")
+    amount = app.node.try_get_context("budgetUsd")
+    if email is not None or amount is not None:
+        if not isinstance(email, str) or not email.strip() or amount is None:
+            raise ValueError("Set both budgetEmail and budgetUsd in CDK context")
+        try:
+            limit = float(amount)
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError("budgetUsd must be a positive dollar amount") from error
+        if not isfinite(limit) or limit <= 0:
+            raise ValueError("budgetUsd must be a positive dollar amount")
+        stack = Stack(app, "Guardrails", env=environment)
+        MonthlyBudget(stack, "MonthlyBudget", email=email.strip(), limit=limit)
+
+    Tags.of(app).add("project", "managed-context")
+    app.synth()
+
+
+if __name__ == "__main__":
+    main()
