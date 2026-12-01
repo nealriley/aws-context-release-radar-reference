@@ -35,7 +35,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 | ID | Family | Depends on | Status | Claimed by |
 |---|---|---|---|---|
 | F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | done | Codespace, 2026-12-01 |
-| F1 | Source registry and corpus scoping | F0 | todo | |
+| F1 | Source registry and corpus scoping | F0 | in-progress | Codespace, 2026-12-01 |
 | F2 | Document ingestion pipeline (to S3) | F0, F1 | todo | |
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | todo | |
 | F4 | Ontology | F0 (can start now) | todo | |
