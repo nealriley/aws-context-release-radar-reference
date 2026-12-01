@@ -5,7 +5,7 @@
 - [x] Synthesize the tagged monthly budget with an email subscriber.
 - [x] Check whether AWS publishes an agent-unit metric.
 - [x] Set up Codespace tooling, CI, the pre-commit hook and contributor instructions.
-- [ ] Verify the GitHub Actions checks and link the pull request.
+- [x] Verify GitHub Actions and link [PR #1](https://github.com/nealriley/aws-context-release-radar-reference/pull/1).
 
 ## Findings and follow-up
 
@@ -14,3 +14,4 @@
 - Guardrails is an optional stack with an account-wide monthly USD budget and an email alert at 80% of actual spend. CI synthesizes it with synthetic input and verifies the notification and project tag.
 - Bootstrap and deployment are deferred until explicitly approved. No AWS resources were created.
 - After F0 lands, F1 and F6 (mock) can start and F4 can continue. F8 question authoring can start after F1 defines the source scope.
+- The x86_64 dev-container image built successfully. Python 3.13, uv, Node 24 and AWS CLI 2.43.1 ran inside it. GitHub Actions verified the npm-managed CDK CLI with both synthesis paths.

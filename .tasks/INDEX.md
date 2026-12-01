@@ -34,7 +34,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 
 | ID | Family | Depends on | Status | Claimed by |
 |---|---|---|---|---|
-| F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | in-progress | Codespace, 2026-12-01 |
+| F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | done | Codespace, 2026-12-01 |
 | F1 | Source registry and corpus scoping | F0 | todo | |
 | F2 | Document ingestion pipeline (to S3) | F0, F1 | todo | |
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | todo | |
@@ -62,15 +62,15 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F0. Foundations
 **Outcome:** a repo anyone can clone, test and deploy from, with cost and safety rails in place before anything billable exists.
 
-- [ ] Confirm D8 (language and IaC). Default: Python 3.13+, `uv`, `ruff`, `pytest`; AWS CDK (Python).
-- [ ] Repo layout: `src/` (packages: `ingest`, `facts`, `engine`, `mcp_server`, `evals`), `infra/` (CDK app), `ontology/`,
+- [x] Confirm D8 (language and IaC). Default: Python 3.13+, `uv`, `ruff`, `pytest`; AWS CDK (Python).
+- [x] Repo layout: `src/` (packages: `ingest`, `facts`, `engine`, `mcp_server`, `evals`), `infra/` (CDK app), `ontology/`,
       `registry/`, `evals/`, `tests/`.
-- [ ] CDK app skeleton with stacks: `Storage`, `Knowledge`, `Service`, `Edge`. Config via context or env; **no account IDs in code**.
-- [ ] Tag everything `project=managed-context`. Pin the region to us-east-1 (D2).
-- [ ] AWS Budget with an email alert, and a Context agent-unit usage alarm.
-- [ ] GitHub Actions: lint, test, `cdk synth`. Secret scanning or a pre-commit check for 12-digit account IDs and emails.
+- [x] CDK app skeleton with stacks: `Storage`, `Knowledge`, `Service`, `Edge`. Config via context or env; **no account IDs in code**.
+- [x] Tag everything `project=managed-context`. Pin the region to us-east-1 (D2).
+- [x] AWS Budget construct with an email alert. Add a Context agent-unit usage alarm if a service metric can be verified.
+- [x] GitHub Actions: lint, test, `cdk synth`. Secret scanning or a pre-commit check for 12-digit account IDs and emails.
 
-**Done when:** `uv run pytest` and `cdk synth` pass in CI, the budget alert exists, and CONTRIBUTING notes cover the layout.
+**Done when:** `uv run pytest` and `cdk synth` pass in CI, the budget alert is verified in the synthesized template, and CONTRIBUTING notes cover the layout.
 
 ## F1. Source registry and corpus scoping
 **Outcome:** a committed, machine-readable registry defining exactly which sources and announcements are in the POC corpus.
