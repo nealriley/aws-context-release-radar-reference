@@ -1,0 +1,2878 @@
+{
+  "announcement_window": {
+    "end": "2026-12-04",
+    "start": "2026-11-17"
+  },
+  "announcements": {
+    "agentcore-agent-fleet-cost-visibility": {
+      "announcement_source": "whats-new-agentcore-agent-fleet-cost-visibility",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-registry-cost-observability-setup-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-west-2"
+      ],
+      "release_status": "preview",
+      "services": [
+        "agent-registry"
+      ]
+    },
+    "agentcore-connections-preview": {
+      "announcement_source": "whats-new-agentcore-connections-preview",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "agentcore"
+      ]
+    },
+    "agentcore-harness-amazon-ergo": {
+      "announcement_source": "whats-new-agentcore-harness-amazon-ergo",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-harness-models-md",
+        "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "unclassified",
+      "services": [
+        "agentcore"
+      ]
+    },
+    "agentcore-policy-3-p-guardrails": {
+      "announcement_source": "whats-new-agentcore-policy-3-p-guardrails",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "agentcore"
+      ]
+    },
+    "agentcore-runtime-instances-govcloud": {
+      "announcement_source": "whats-new-agentcore-runtime-instances-govcloud",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-runtime-instances-how-it-works-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-gov-west-1"
+      ],
+      "release_status": "ga",
+      "services": [
+        "agentcore"
+      ]
+    },
+    "agentcore-runtime-strands-box": {
+      "announcement_source": "whats-new-agentcore-runtime-strands-box",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md",
+        "docs-bedrock-agentcore-latest-devguide-agents-tools-runtime-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "agentcore"
+      ]
+    },
+    "agentcore-runtime-x86-support": {
+      "announcement_source": "whats-new-agentcore-runtime-x86-support",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md",
+        "docs-bedrock-agentcore-latest-devguide-agents-tools-runtime-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "agentcore"
+      ]
+    },
+    "amazon-athena-now-powered-by-duckdb": {
+      "announcement_source": "whats-new-amazon-athena-now-powered-by-duckdb",
+      "docs": [
+        "docs-athena-latest-ug-use-duckdb-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "ap-northeast-1",
+        "eu-west-1",
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ],
+      "release_status": "preview",
+      "services": [
+        "athena"
+      ]
+    },
+    "amazon-bedrock-gateway-smart-routing-gated-preview": {
+      "announcement_source": "whats-new-amazon-bedrock-gateway-smart-routing-gated-preview",
+      "docs": [
+        "docs-bedrock-latest-userguide-guardrails-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "bedrock"
+      ]
+    },
+    "amazon-ec2-c9gd-instances-additional-regions": {
+      "announcement_source": "whats-new-amazon-ec2-c9gd-instances-additional-regions",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "explicit_charges",
+      "region_examples": [
+        "eu-south-2",
+        "eu-west-1"
+      ],
+      "release_status": "ga",
+      "services": [
+        "ec2"
+      ]
+    },
+    "amazon-ec2-i9g-and-i9ge-instances": {
+      "announcement_source": "whats-new-amazon-ec2-i9g-and-i9ge-instances",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "unclassified",
+      "services": [
+        "ec2"
+      ]
+    },
+    "amazon-ec2-m8g-instances-telaviv-region": {
+      "announcement_source": "whats-new-amazon-ec2-m8g-instances-telaviv-region",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "explicit_charges",
+      "region_examples": [
+        "il-central-1"
+      ],
+      "release_status": "ga",
+      "services": [
+        "ec2"
+      ]
+    },
+    "amazon-ec2-m9gd-asiapacific-seoul": {
+      "announcement_source": "whats-new-amazon-ec2-m9gd-asiapacific-seoul",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "explicit_charges",
+      "region_examples": [
+        "ap-northeast-2"
+      ],
+      "release_status": "ga",
+      "services": [
+        "ec2"
+      ]
+    },
+    "amazon-ec2-p7-verarubin-rubin-available": {
+      "announcement_source": "whats-new-amazon-ec2-p7-verarubin-rubin-available",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-east-1",
+        "us-west-2"
+      ],
+      "release_status": "ga",
+      "services": [
+        "ec2"
+      ]
+    },
+    "amazon-ec2-x8i-new-zealand": {
+      "announcement_source": "whats-new-amazon-ec2-x8i-new-zealand",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "ap-southeast-6"
+      ],
+      "release_status": "ga",
+      "services": [
+        "ec2"
+      ]
+    },
+    "amazon-ergo-open-weight-foundation-model-amazon-bedrock": {
+      "announcement_source": "whats-new-amazon-ergo-open-weight-foundation-model-amazon-bedrock",
+      "docs": [
+        "docs-bedrock-latest-userguide-model-card-amazon-ergo-1-0-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "unclassified",
+      "services": [
+        "bedrock"
+      ]
+    },
+    "amazon-neptune-graph-sessions-generally-available": {
+      "announcement_source": "whats-new-amazon-neptune-graph-sessions-generally-available",
+      "docs": [
+        "docs-neptune-analytics-latest-userguide-gettingstarted-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "neptune-analytics"
+      ]
+    },
+    "amazon-opensearch-service-publish-s3-tables": {
+      "announcement_source": "whats-new-amazon-opensearch-service-publish-s3-tables",
+      "docs": [
+        "docs-opensearch-service-latest-developerguide-optimized-log-analytics-md",
+        "docs-opensearch-service-latest-developerguide-publishing-indices-s3-tables-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "opensearch",
+        "s3"
+      ]
+    },
+    "amazon-redshift-duckdb-extension": {
+      "announcement_source": "whats-new-amazon-redshift-duckdb-extension",
+      "docs": [
+        "docs-redshift-latest-mgmt-duckdb-redshift-extension-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "redshift"
+      ]
+    },
+    "amazon-s3-files-mount-agents-outside-vpc": {
+      "announcement_source": "whats-new-amazon-s3-files-mount-agents-outside-vpc",
+      "docs": [
+        "docs-amazons3-latest-userguide-s3-files-md",
+        "docs-efs-latest-ug-getting-started-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "s3"
+      ]
+    },
+    "amazon-s3-intelligent-tiering-default-storage-class": {
+      "announcement_source": "whats-new-amazon-s3-intelligent-tiering-default-storage-class",
+      "docs": [
+        "docs-amazons3-latest-userguide-intelligent-tiering-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "s3"
+      ]
+    },
+    "amazon-s3-metadata-removes-monthly-fee-live-inventory-tables": {
+      "announcement_source": "whats-new-amazon-s3-metadata-removes-monthly-fee-live-inventory-tables",
+      "docs": [
+        "docs-amazons3-latest-userguide-metadata-tables-overview-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "s3"
+      ]
+    },
+    "amazon-s3-storage-lens-supports-s3-tables-metrics": {
+      "announcement_source": "whats-new-amazon-s3-storage-lens-supports-s3-tables-metrics",
+      "docs": [
+        "docs-amazons3-latest-userguide-s3-tables-storage-lens-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "s3"
+      ]
+    },
+    "amazon-s3-supports-reading-parts-multipart-uploads": {
+      "announcement_source": "whats-new-amazon-s3-supports-reading-parts-multipart-uploads",
+      "docs": [
+        "docs-amazons3-latest-userguide-download-objects-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "s3"
+      ]
+    },
+    "amazon-s3-tables-direct-streaming-ingestion": {
+      "announcement_source": "whats-new-amazon-s3-tables-direct-streaming-ingestion",
+      "docs": [
+        "docs-amazons3-latest-userguide-s3-tables-putrows-setting-up-md",
+        "docs-amazons3-latest-userguide-s3-tables-putrows-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "s3"
+      ]
+    },
+    "aws-agent-registry-fleet-view-governance": {
+      "announcement_source": "whats-new-aws-agent-registry-fleet-view-governance",
+      "docs": [
+        "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "agent-registry"
+      ]
+    },
+    "aws-assurance-ga": {
+      "announcement_source": "whats-new-aws-assurance-ga",
+      "docs": [
+        "docs-assurance-latest-userguide-what-is-service-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "assurance"
+      ]
+    },
+    "aws-context-in-aws-quick": {
+      "announcement_source": "whats-new-aws-context-in-aws-quick",
+      "docs": [
+        "docs-quick-latest-userguide-connect-agent-context-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "context",
+        "quick"
+      ]
+    },
+    "aws-context-is-now-generally-available": {
+      "announcement_source": "whats-new-aws-context-is-now-generally-available",
+      "docs": [
+        "docs-context-latest-userguide-what-is-service-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [
+        "eu-west-1",
+        "us-east-1",
+        "us-west-2"
+      ],
+      "release_status": "ga",
+      "services": [
+        "context"
+      ]
+    },
+    "aws-drs-supports-ebs-multi-az": {
+      "announcement_source": "whats-new-aws-drs-supports-ebs-multi-az",
+      "docs": [
+        "docs-drs-latest-userguide-drs-service-release-notes-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "drs",
+        "ebs"
+      ]
+    },
+    "aws-glue-61-lower-costs-lineage-iceberg": {
+      "announcement_source": "whats-new-aws-glue-61-lower-costs-lineage-iceberg",
+      "docs": [
+        "docs-glue-latest-dg-upgrade-analysis-md",
+        "docs-glue-latest-dg-migrating-version-61-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "glue"
+      ]
+    },
+    "aws-glue-data-catalog-lineage": {
+      "announcement_source": "whats-new-aws-glue-data-catalog-lineage",
+      "docs": [
+        "docs-glue-latest-dg-catalog-lineage-what-is-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "glue"
+      ]
+    },
+    "aws-glue-data-catalog-semantic-search": {
+      "announcement_source": "whats-new-aws-glue-data-catalog-semantic-search",
+      "docs": [
+        "docs-glue-latest-dg-aws-service-assets-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "glue"
+      ]
+    },
+    "aws-glue-data-catalog-third-party-catalog-integrations": {
+      "announcement_source": "whats-new-aws-glue-data-catalog-third-party-catalog-integrations",
+      "docs": [
+        "docs-lake-formation-latest-dg-federated-catalog-data-connection-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "glue"
+      ]
+    },
+    "aws-quick-docs-preview": {
+      "announcement_source": "whats-new-aws-quick-docs-preview",
+      "docs": [
+        "docs-quick-latest-userguide-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "quick"
+      ]
+    },
+    "aws-quick-kiro-integration-shared-license": {
+      "announcement_source": "whats-new-aws-quick-kiro-integration-shared-license",
+      "docs": [
+        "docs-quick-latest-userguide-coding-agents-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "kiro",
+        "quick"
+      ]
+    },
+    "aws-quick-proactive-capabilities": {
+      "announcement_source": "whats-new-aws-quick-proactive-capabilities",
+      "docs": [
+        "docs-quick-latest-userguide-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "quick"
+      ]
+    },
+    "aws-transform-ebs-adaptive-volumes": {
+      "announcement_source": "whats-new-aws-transform-ebs-adaptive-volumes",
+      "docs": [
+        "docs-global-infrastructure-latest-regions-aws-regions-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "ebs",
+        "transform"
+      ]
+    },
+    "bedrock-guardrails-stateful-guardrails-preview": {
+      "announcement_source": "whats-new-bedrock-guardrails-stateful-guardrails-preview",
+      "docs": [
+        "docs-bedrock-latest-userguide-guardrails-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-east-1",
+        "us-west-2"
+      ],
+      "release_status": "preview",
+      "services": [
+        "bedrock"
+      ]
+    },
+    "claude-managed-agents-amazon-bedrock-preview": {
+      "announcement_source": "whats-new-claude-managed-agents-amazon-bedrock-preview",
+      "docs": [
+        "docs-bedrock-latest-userguide-claude-managed-agents-bedrock-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "bedrock"
+      ]
+    },
+    "cloudformation-cdk-proactive-controls": {
+      "announcement_source": "whats-new-cloudformation-cdk-proactive-controls",
+      "docs": [
+        "docs-cloudformation-cli-latest-hooks-userguide-proactive-controls-hooks-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "cloudformation"
+      ]
+    },
+    "cloudfront-european-sovereign-cloud": {
+      "announcement_source": "whats-new-cloudfront-european-sovereign-cloud",
+      "docs": [
+        "docs-amazoncloudfront-latest-developerguide-introduction-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "eusc-de-east-1"
+      ],
+      "release_status": "ga",
+      "services": [
+        "cloudfront"
+      ]
+    },
+    "cloudwatch-omni-agent-observability-v2": {
+      "announcement_source": "whats-new-cloudwatch-omni-agent-observability-v2",
+      "docs": [
+        "docs-amazoncloudwatch-latest-monitoring-omni-supported-regions-md",
+        "docs-amazoncloudwatch-latest-monitoring-omni-agents-experiments-md",
+        "docs-amazoncloudwatch-latest-monitoring-omni-agent-cost-md",
+        "docs-amazoncloudwatch-latest-monitoring-omni-monitor-service-reliability-with-slos-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "mixed",
+      "services": [
+        "cloudwatch"
+      ]
+    },
+    "ebs-adaptive-volumes": {
+      "announcement_source": "whats-new-ebs-adaptive-volumes",
+      "docs": [
+        "docs-ebs-latest-userguide-ebs-volume-types-md"
+      ],
+      "pricing_signal": "explicit_charges",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "ebs"
+      ]
+    },
+    "ebs-multi-az-volumes": {
+      "announcement_source": "whats-new-ebs-multi-az-volumes",
+      "docs": [
+        "docs-ebs-latest-userguide-ebs-multi-az-volumes-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "ebs"
+      ]
+    },
+    "ebs-trim-command-all-volume-types": {
+      "announcement_source": "whats-new-ebs-trim-command-all-volume-types",
+      "docs": [
+        "docs-ebs-latest-userguide-ebs-volume-types-md",
+        "docs-ebs-latest-userguide-ebs-trim-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "ebs"
+      ]
+    },
+    "ec2-c9a-instances-preview": {
+      "announcement_source": "whats-new-ec2-c9a-instances-preview",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "ec2"
+      ]
+    },
+    "ec2-c9gn-instances-preview": {
+      "announcement_source": "whats-new-ec2-c9gn-instances-preview",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-east-1"
+      ],
+      "release_status": "preview",
+      "services": [
+        "ec2"
+      ]
+    },
+    "ec2-m6-m5-pro-mac-preview": {
+      "announcement_source": "whats-new-ec2-m6-m5-pro-mac-preview",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-east-2"
+      ],
+      "release_status": "preview",
+      "services": [
+        "ec2"
+      ]
+    },
+    "ec2-m9i-instances-preview": {
+      "announcement_source": "whats-new-ec2-m9i-instances-preview",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "ec2"
+      ]
+    },
+    "eks-supports-iam-for-agents-preview": {
+      "announcement_source": "whats-new-eks-supports-iam-for-agents-preview",
+      "docs": [
+        "docs-eks-latest-userguide-pod-identity-workload-identity-md",
+        "docs-iam-latest-userguide-iam-for-agents-md"
+      ],
+      "pricing_signal": "explicit_no_additional_charge",
+      "region_examples": [],
+      "release_status": "preview",
+      "services": [
+        "eks"
+      ]
+    },
+    "elastic-load-balancing-for-envoy-generally-available": {
+      "announcement_source": "whats-new-elastic-load-balancing-for-envoy-generally-available",
+      "docs": [
+        "docs-elasticloadbalancing-latest-userguide-what-is-load-balancing-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "elb"
+      ]
+    },
+    "high-frequency-graviton5-ec2-x9gdz": {
+      "announcement_source": "whats-new-high-frequency-graviton5-ec2-x9gdz",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-west-2"
+      ],
+      "release_status": "preview",
+      "services": [
+        "ec2"
+      ]
+    },
+    "interconnect-last-mile-ga-att": {
+      "announcement_source": "whats-new-interconnect-last-mile-ga-att",
+      "docs": [
+        "docs-interconnect-latest-userguide-what-is-interconnect-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "mixed",
+      "services": [
+        "interconnect"
+      ]
+    },
+    "memory-optimized-ec2-x9g-x9gd-instances": {
+      "announcement_source": "whats-new-memory-optimized-ec2-x9g-x9gd-instances",
+      "docs": [
+        "docs-ec2-latest-instancetypes-instance-types-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [
+        "us-east-1",
+        "us-west-2"
+      ],
+      "release_status": "ga",
+      "services": [
+        "ec2"
+      ]
+    },
+    "opensearch-trillion-scale-vectors": {
+      "announcement_source": "whats-new-opensearch-trillion-scale-vectors",
+      "docs": [
+        "docs-opensearch-service-latest-developerguide-multi-tier-storage-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "opensearch"
+      ]
+    },
+    "postgresql-19-amazon-rds-database-preview-environment": {
+      "announcement_source": "whats-new-postgresql-19-amazon-rds-database-preview-environment",
+      "docs": [
+        "docs-amazonrds-latest-userguide-create-db-instance-in-preview-environment-md"
+      ],
+      "pricing_signal": "explicit_charges",
+      "region_examples": [
+        "us-east-2"
+      ],
+      "release_status": "preview",
+      "services": [
+        "rds"
+      ]
+    },
+    "private-ca-service-affiliated-mode": {
+      "announcement_source": "whats-new-private-ca-service-affiliated-mode",
+      "docs": [
+        "docs-privateca-latest-userguide-ca-usage-mode-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "unclassified",
+      "services": [
+        "private-ca"
+      ]
+    },
+    "redshift-serverless-express-configuration": {
+      "announcement_source": "whats-new-redshift-serverless-express-configuration",
+      "docs": [
+        "docs-redshift-latest-dg-federated-permissions-md",
+        "docs-redshift-latest-mgmt-data-api-md",
+        "docs-redshift-latest-mgmt-query-editor-v2-md",
+        "docs-redshift-latest-mgmt-jdbc20-install-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "redshift"
+      ]
+    },
+    "reintroducing-aws-amplify-for-web-apps": {
+      "announcement_source": "whats-new-reintroducing-aws-amplify-for-web-apps",
+      "docs": [
+        "docs-amplify-latest-userguide-deploy-with-ai-agents-md",
+        "docs-amplify-latest-userguide-welcome-md"
+      ],
+      "pricing_signal": "unclassified",
+      "region_examples": [],
+      "release_status": "ga",
+      "services": [
+        "amplify"
+      ]
+    }
+  },
+  "roundup_watch": {
+    "checked_on": "2026-12-01",
+    "http_status": 404,
+    "url": "https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2026/"
+  },
+  "schema_version": 1,
+  "services": {
+    "agent-registry": {
+      "pricing_offer": "awsagentregistry",
+      "pricing_source": "pricing-awsagentregistry",
+      "regional_service_code": "agent-registry",
+      "regional_table_name": "Amazon Bedrock AgentCore Registry"
+    },
+    "agentcore": {
+      "pricing_offer": "AmazonBedrockAgentCore",
+      "pricing_source": "pricing-amazonbedrockagentcore",
+      "regional_service_code": "bedrock-agentcore",
+      "regional_table_name": "Amazon Bedrock AgentCore"
+    },
+    "amplify": {
+      "pricing_offer": "AWSAmplifyGen3",
+      "pricing_source": "pricing-awsamplifygen3",
+      "regional_service_code": "amplify",
+      "regional_table_name": "AWS Amplify"
+    },
+    "assurance": {},
+    "athena": {
+      "pricing_offer": "AmazonAthena",
+      "pricing_source": "pricing-amazonathena",
+      "regional_service_code": "athena",
+      "regional_table_name": "Amazon Athena"
+    },
+    "bedrock": {
+      "pricing_offer": "AmazonBedrock",
+      "pricing_source": "pricing-amazonbedrock",
+      "regional_service_code": "bedrock",
+      "regional_table_name": "Amazon Bedrock"
+    },
+    "cloudformation": {
+      "pricing_offer": "AWSCloudFormation",
+      "pricing_source": "pricing-awscloudformation",
+      "regional_service_code": "cloudformation",
+      "regional_table_name": "AWS CloudFormation"
+    },
+    "cloudfront": {
+      "pricing_offer": "AmazonCloudFront",
+      "pricing_source": "pricing-amazoncloudfront",
+      "regional_service_code": "cloudfront",
+      "regional_table_name": "Amazon CloudFront"
+    },
+    "cloudwatch": {
+      "pricing_offer": "AmazonCloudWatch",
+      "pricing_source": "pricing-amazoncloudwatch",
+      "regional_service_code": "cloudwatch",
+      "regional_table_name": "Amazon CloudWatch"
+    },
+    "context": {
+      "pricing_offer": "AWSContext",
+      "pricing_source": "pricing-awscontext"
+    },
+    "drs": {
+      "pricing_offer": "AWSElasticDisasterRecovery",
+      "pricing_source": "pricing-awselasticdisasterrecovery",
+      "regional_service_code": "drs",
+      "regional_table_name": "AWS Elastic Disaster Recovery (DRS)"
+    },
+    "ebs": {
+      "pricing_offer": "AmazonEC2",
+      "pricing_source": "pricing-amazonec2",
+      "regional_service_code": "ec2"
+    },
+    "ec2": {
+      "pricing_offer": "AmazonEC2",
+      "pricing_source": "pricing-amazonec2",
+      "regional_service_code": "ec2",
+      "regional_table_name": "Amazon Elastic Compute Cloud (EC2)"
+    },
+    "eks": {
+      "pricing_offer": "AmazonEKS",
+      "pricing_source": "pricing-amazoneks",
+      "regional_service_code": "eks",
+      "regional_table_name": "Amazon Elastic Kubernetes Service (EKS)"
+    },
+    "elb": {
+      "pricing_offer": "AWSELB",
+      "pricing_source": "pricing-awselb",
+      "regional_service_code": "elb",
+      "regional_table_name": "Elastic Load Balancing (ELB)"
+    },
+    "glue": {
+      "pricing_offer": "AWSGlue",
+      "pricing_source": "pricing-awsglue",
+      "regional_service_code": "glue",
+      "regional_table_name": "AWS Glue"
+    },
+    "interconnect": {
+      "pricing_offer": "AWSInterconnect",
+      "pricing_source": "pricing-awsinterconnect",
+      "regional_service_code": "interconnect",
+      "regional_table_name": "AWS Interconnect"
+    },
+    "kiro": {
+      "pricing_offer": "Kiro",
+      "pricing_source": "pricing-kiro",
+      "regional_table_name": "Kiro"
+    },
+    "neptune-analytics": {
+      "pricing_offer": "AmazonNeptune",
+      "pricing_source": "pricing-amazonneptune",
+      "regional_service_code": "neptune-graph",
+      "regional_table_name": "Amazon Neptune"
+    },
+    "opensearch": {
+      "pricing_offer": "AmazonES",
+      "pricing_source": "pricing-amazones",
+      "regional_service_code": "es",
+      "regional_table_name": "Amazon OpenSearch Service"
+    },
+    "private-ca": {
+      "pricing_offer": "AWSCertificateManager",
+      "pricing_source": "pricing-awscertificatemanager",
+      "regional_service_code": "acm-pca",
+      "regional_table_name": "AWS Private Certificate Authority"
+    },
+    "quick": {
+      "pricing_offer": "AmazonQuickSuite",
+      "pricing_source": "pricing-amazonquicksuite",
+      "regional_service_code": "quicksight",
+      "regional_table_name": "AWS Quick"
+    },
+    "rds": {
+      "pricing_offer": "AmazonRDS",
+      "pricing_source": "pricing-amazonrds",
+      "regional_service_code": "rds",
+      "regional_table_name": "Amazon Relational Database Service (RDS)"
+    },
+    "redshift": {
+      "pricing_offer": "AmazonRedshift",
+      "pricing_source": "pricing-amazonredshift",
+      "regional_service_code": "redshift",
+      "regional_table_name": "Amazon Redshift"
+    },
+    "s3": {
+      "pricing_offer": "AmazonS3",
+      "pricing_source": "pricing-amazons3",
+      "regional_service_code": "s3",
+      "regional_table_name": "Amazon Simple Storage Service (S3)"
+    },
+    "transform": {
+      "pricing_offer": "AWSTransform",
+      "pricing_source": "pricing-awstransform",
+      "regional_service_code": "awstransform"
+    }
+  },
+  "snapshot_date": "2026-12-01",
+  "source_disagreements": {
+    "agentcore-govcloud-catalog-gap": {
+      "announcement": "agentcore-runtime-instances-govcloud",
+      "evidence": [
+        {
+          "finding": "reported_available",
+          "region": "us-gov-west-1",
+          "source": "whats-new-agentcore-runtime-instances-govcloud"
+        },
+        {
+          "finding": "region_listed",
+          "region": "us-gov-west-1",
+          "source": "regional-table"
+        },
+        {
+          "finding": "region_entry_absent",
+          "region": "us-gov-west-1",
+          "service_code": "bedrock-agentcore",
+          "source": "ssm-service-catalog"
+        }
+      ],
+      "kind": "catalog_gap",
+      "service": "agentcore"
+    },
+    "assurance-catalog-lag": {
+      "announcement": "aws-assurance-ga",
+      "evidence": [
+        {
+          "finding": "reported_ga",
+          "source": "whats-new-aws-assurance-ga"
+        },
+        {
+          "finding": "offer_entry_absent",
+          "source": "price-list-index"
+        },
+        {
+          "finding": "service_entry_absent",
+          "source": "regional-table"
+        },
+        {
+          "finding": "service_entry_absent",
+          "service_code": "assurance",
+          "source": "ssm-service-catalog"
+        }
+      ],
+      "kind": "catalog_gap",
+      "service": "assurance"
+    },
+    "athena-china-catalog-coverage": {
+      "announcement": "amazon-athena-now-powered-by-duckdb",
+      "evidence": [
+        {
+          "finding": "region_listed",
+          "region": "cn-north-1",
+          "service_code": "athena",
+          "source": "ssm-service-catalog"
+        },
+        {
+          "finding": "region_entry_absent",
+          "region": "cn-north-1",
+          "source": "regional-table"
+        }
+      ],
+      "kind": "catalog_scope_difference",
+      "service": "athena"
+    },
+    "context-catalog-lag": {
+      "announcement": "aws-context-is-now-generally-available",
+      "evidence": [
+        {
+          "finding": "reported_available",
+          "region": "eu-west-1",
+          "source": "whats-new-aws-context-is-now-generally-available"
+        },
+        {
+          "finding": "offer_listed",
+          "source": "pricing-awscontext"
+        },
+        {
+          "finding": "service_entry_absent",
+          "source": "regional-table"
+        },
+        {
+          "finding": "service_entry_absent",
+          "service_code": "context",
+          "source": "ssm-service-catalog"
+        }
+      ],
+      "kind": "catalog_gap",
+      "service": "context"
+    },
+    "kiro-catalog-lag": {
+      "announcement": "aws-quick-kiro-integration-shared-license",
+      "evidence": [
+        {
+          "finding": "region_listed",
+          "region": "us-east-1",
+          "source": "regional-table"
+        },
+        {
+          "finding": "offer_listed",
+          "source": "pricing-kiro"
+        },
+        {
+          "finding": "service_entry_absent",
+          "service_code": "kiro",
+          "source": "ssm-service-catalog"
+        }
+      ],
+      "kind": "catalog_gap",
+      "service": "kiro"
+    }
+  },
+  "sources": {
+    "blog-aws-builds-for-more-ambitious-agents": {
+      "discovered_via": "reinvent-blog-feed",
+      "fetch_method": "html",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T17:52:24Z",
+      "services": [
+        "agentcore",
+        "assurance",
+        "bedrock",
+        "ec2"
+      ],
+      "type": "news_blog_post",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "version_signal": "last_modified_or_sha256"
+    },
+    "blog-aws-builds-new-paths-from-idea-to-app-for-developers": {
+      "discovered_via": "reinvent-blog-feed",
+      "fetch_method": "html",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T03:30:48Z",
+      "services": [
+        "amplify"
+      ],
+      "type": "news_blog_post",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+      "version_signal": "last_modified_or_sha256"
+    },
+    "blog-aws-is-making-a-higher-standard-of-security-possible": {
+      "discovered_via": "reinvent-blog-feed",
+      "fetch_method": "html",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:32:44Z",
+      "services": [
+        "agent-registry",
+        "assurance",
+        "bedrock",
+        "ec2"
+      ],
+      "type": "news_blog_post",
+      "url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+      "version_signal": "last_modified_or_sha256"
+    },
+    "docs-amazoncloudfront-latest-developerguide-introduction-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudfront"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazoncloudwatch-latest-monitoring-omni-agent-cost-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudwatch"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agent-cost.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazoncloudwatch-latest-monitoring-omni-agents-experiments-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudwatch"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazoncloudwatch-latest-monitoring-omni-monitor-service-reliability-with-slos-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudwatch"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-monitor-service-reliability-with-slos.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazoncloudwatch-latest-monitoring-omni-supported-regions-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudwatch"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-supported-regions.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazonrds-latest-userguide-create-db-instance-in-preview-environment-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "rds"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-db-instance-in-preview-environment.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-download-objects-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-intelligent-tiering-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-metadata-tables-overview-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-s3-files-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-s3-tables-putrows-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-s3-tables-putrows-setting-up-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amazons3-latest-userguide-s3-tables-storage-lens-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amplify-latest-userguide-deploy-with-ai-agents-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "amplify"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-amplify-latest-userguide-welcome-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "amplify"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-assurance-latest-userguide-what-is-service-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "assurance"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/assurance/latest/userguide/what-is-service.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-athena-latest-ug-use-duckdb-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "athena"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-agentcore-latest-devguide-agentcore-regions-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "agent-registry",
+        "agentcore"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-agentcore-latest-devguide-agents-tools-runtime-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "agentcore"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-agentcore-latest-devguide-harness-models-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "agentcore"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-agentcore-latest-devguide-registry-cost-observability-setup-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "agent-registry"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-setup.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-agentcore-latest-devguide-runtime-instances-how-it-works-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "agentcore"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-latest-userguide-claude-managed-agents-bedrock-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "bedrock"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-latest-userguide-guardrails-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "bedrock"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-bedrock-latest-userguide-model-card-amazon-ergo-1-0-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "bedrock"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-cloudformation-cli-latest-hooks-userguide-proactive-controls-hooks-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudformation"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-context-latest-userguide-what-is-service-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "context"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-service.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-drs-latest-userguide-drs-service-release-notes-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "drs",
+        "ebs"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/drs/latest/userguide/drs-service-release-notes.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-ebs-latest-userguide-ebs-multi-az-volumes-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "ebs"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-ebs-latest-userguide-ebs-trim-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "ebs"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-ebs-latest-userguide-ebs-volume-types-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "ebs"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-ec2-latest-instancetypes-instance-types-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "ec2"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-efs-latest-ug-getting-started-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/getting-started.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-eks-latest-userguide-pod-identity-workload-identity-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "eks"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-elasticloadbalancing-latest-userguide-what-is-load-balancing-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "elb"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-global-infrastructure-latest-regions-aws-regions-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "ebs",
+        "transform"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-glue-latest-dg-aws-service-assets-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "glue"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-service-assets.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-glue-latest-dg-catalog-lineage-what-is-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "glue"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-glue-latest-dg-migrating-version-61-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "glue"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-61.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-glue-latest-dg-upgrade-analysis-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "glue"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/upgrade-analysis.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-iam-latest-userguide-iam-for-agents-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "eks"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-interconnect-latest-userguide-what-is-interconnect-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "interconnect"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-lake-formation-latest-dg-federated-catalog-data-connection-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "glue"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/federated-catalog-data-connection.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-neptune-analytics-latest-userguide-gettingstarted-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "neptune-analytics"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/gettingStarted.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-opensearch-service-latest-developerguide-multi-tier-storage-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "opensearch"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/multi-tier-storage.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-opensearch-service-latest-developerguide-optimized-log-analytics-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "opensearch",
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/optimized-log-analytics.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-opensearch-service-latest-developerguide-publishing-indices-s3-tables-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "opensearch",
+        "s3"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/publishing-indices-s3-tables.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-privateca-latest-userguide-ca-usage-mode-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "private-ca"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/ca-usage-mode.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-quick-latest-userguide-coding-agents-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "kiro",
+        "quick"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-quick-latest-userguide-connect-agent-context-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "context",
+        "quick"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/connect-agent-context.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-quick-latest-userguide-regions-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "quick"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/regions.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-redshift-latest-dg-federated-permissions-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "redshift"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/federated-permissions.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-redshift-latest-mgmt-data-api-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "redshift"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-redshift-latest-mgmt-duckdb-redshift-extension-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "redshift"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-redshift-latest-mgmt-jdbc20-install-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "redshift"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-install.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "docs-redshift-latest-mgmt-query-editor-v2-md": {
+      "fetch_method": "markdown",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "redshift"
+      ],
+      "type": "documentation",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2.md",
+      "version_signal": "etag_last_modified_or_sha256"
+    },
+    "price-list-index": {
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [],
+      "type": "price_list_index",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json",
+      "version_signal": "publicationDate"
+    },
+    "pricing-amazonathena": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "athena"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonAthena/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonbedrock": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "bedrock"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonbedrockagentcore": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "agentcore"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockAgentCore/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazoncloudfront": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "cloudfront"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudFront/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazoncloudwatch": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "cloudwatch"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonec2": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "ebs",
+        "ec2"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazoneks": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "eks"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEKS/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazones": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "opensearch"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonES/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonneptune": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "neptune-analytics"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonNeptune/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonquicksuite": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "quick"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonQuickSuite/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonrds": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "rds"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazonredshift": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "redshift"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRedshift/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-amazons3": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "s3"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awsagentregistry": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "agent-registry"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awsagentregistry/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awsamplifygen3": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "amplify"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSAmplifyGen3/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awscertificatemanager": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "private-ca"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSCertificateManager/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awscloudformation": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "cloudformation"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSCloudFormation/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awscontext": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "context"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSContext/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awselasticdisasterrecovery": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "drs"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSElasticDisasterRecovery/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awselb": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "elb"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awsglue": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "glue"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSGlue/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awsinterconnect": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "interconnect"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSInterconnect/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-awstransform": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "transform"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSTransform/current/index.json",
+      "version_signal": "version"
+    },
+    "pricing-kiro": {
+      "discovered_via": "price-list-index",
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "kiro"
+      ],
+      "type": "price_list_offer",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/Kiro/current/index.json",
+      "version_signal": "version"
+    },
+    "regional-table": {
+      "fetch_method": "json",
+      "license_class": "regional_table_restricted",
+      "services": [],
+      "type": "regional_table",
+      "url": "https://api.regional-table.region-services.aws.a2z.com/index.json",
+      "version_signal": "last_modified_or_sha256"
+    },
+    "reinvent-blog-feed": {
+      "fetch_method": "rss",
+      "license_class": "aws_site_terms",
+      "services": [
+        "agent-registry",
+        "agentcore",
+        "amplify",
+        "assurance",
+        "bedrock",
+        "ec2"
+      ],
+      "type": "news_blog_feed",
+      "url": "https://aws.amazon.com/blogs/aws/category/events/reinvent/feed/",
+      "version_signal": "pubDate"
+    },
+    "reinvent-briefing": {
+      "fetch_method": "html_json_ld",
+      "license_class": "aboutamazon_restricted",
+      "minimum_fetch_interval_seconds": 10,
+      "published_at": "2026-12-01T03:31:51.766Z",
+      "services": [
+        "agentcore",
+        "amplify",
+        "assurance",
+        "athena",
+        "bedrock",
+        "context",
+        "ebs",
+        "ec2",
+        "eks",
+        "quick",
+        "redshift"
+      ],
+      "type": "event_briefing",
+      "upstream_version": "2026-12-01T16:34:54.792Z",
+      "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+      "version_signal": "dateModified"
+    },
+    "ssm-service-catalog": {
+      "fetch_method": "ssm",
+      "license_class": "aws_service_metadata",
+      "parameter_path": "/aws/service/global-infrastructure/services",
+      "services": [],
+      "type": "ssm_catalog",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-global-infrastructure.html",
+      "version_signal": "parameter_version"
+    },
+    "whats-new-agentcore-agent-fleet-cost-visibility": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:00:00Z",
+      "services": [
+        "agent-registry"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#194df37e-0ff7-4667-83f0-1a73e81a79b5",
+      "upstream_version": "2026-12-01T17:06:25Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-agentcore-connections-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "agentcore"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#02f24749-ff26-459e-a075-30dfab150b40",
+      "upstream_version": "2026-11-30T06:39:01Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-agentcore-harness-amazon-ergo": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T17:00:00Z",
+      "services": [
+        "agentcore"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#68c10322-3bc7-41b7-868e-90bd749a869e",
+      "upstream_version": "2026-12-01T17:48:01Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-agentcore-policy-3-p-guardrails": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:00:00Z",
+      "services": [
+        "agentcore"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#b224d20e-415b-4535-ae8e-a41e9e3c70d8",
+      "upstream_version": "2026-12-01T19:30:26Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-agentcore-runtime-instances-govcloud": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-23T17:21:00Z",
+      "services": [
+        "agentcore"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#3f0497e4-d821-427b-be5a-6347b8d41f69-1",
+      "upstream_version": "2026-11-23T18:12:56Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-instances-govcloud",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-agentcore-runtime-strands-box": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:00:00Z",
+      "services": [
+        "agentcore"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#36044efd-5274-4305-b609-a14e9b7e742f",
+      "upstream_version": "2026-12-01T17:02:18Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-agentcore-runtime-x86-support": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T16:00:00Z",
+      "services": [
+        "agentcore"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#d2b87144-ff09-49a5-ad45-1330666e25cc",
+      "upstream_version": "2026-12-01T01:21:08Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-athena-now-powered-by-duckdb": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T14:59:00Z",
+      "services": [
+        "athena"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#amazon-athena-powered-by-duckdb-is-now-available-in-preview",
+      "upstream_version": "2026-12-01T16:08:11Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-bedrock-gateway-smart-routing-gated-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "bedrock"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#6a11ee50-07ab-4b5f-a37e-3383179facad",
+      "upstream_version": "2026-12-01T15:56:29Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ec2-c9gd-instances-additional-regions": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-25T16:49:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#4fc137f9-0327-4790-8549-51c0c80be330",
+      "upstream_version": "2026-11-25T17:29:51Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-c9gd-instances-additional-regions/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ec2-i9g-and-i9ge-instances": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-3gbho7v9pk3kutla6sgudu",
+      "upstream_version": "2026-12-01T16:30:26Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ec2-m8g-instances-telaviv-region": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-25T17:15:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#3d97402f-9842-43eb-b2e1-36608bc43cec",
+      "upstream_version": "2026-11-25T17:29:44Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-m8g-instances-telaviv-region/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ec2-m9gd-asiapacific-seoul": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-25T17:10:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#c0335d3e-40b8-42ab-9d2f-f399461c5588",
+      "upstream_version": "2026-11-25T17:29:48Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-m9gd-asiapacific-seoul/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ec2-p7-verarubin-rubin-available": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-mtxsy4vimuun1wqntrnupx",
+      "upstream_version": "2026-12-01T17:09:25Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ec2-x8i-new-zealand": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-23T23:21:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#c559439a-4190-470f-ac5b-a4f43b2b3029",
+      "upstream_version": "2026-11-24T03:00:19Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-x8i-new-zealand/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-ergo-open-weight-foundation-model-amazon-bedrock": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:00:00Z",
+      "services": [
+        "bedrock"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-mvoaqbjvtcf7pbyf3jypfg",
+      "upstream_version": "2026-12-01T17:47:17Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-neptune-graph-sessions-generally-available": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-27T19:00:00Z",
+      "services": [
+        "neptune-analytics"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-t3qakvkx4z7kxuwqfsnxac",
+      "upstream_version": "2026-11-27T19:39:46Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-opensearch-service-publish-s3-tables": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-25T17:00:00Z",
+      "services": [
+        "opensearch",
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-hvpnnqr4w5k6zapp7pmwmx",
+      "upstream_version": "2026-11-27T23:58:05Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-publish-s3-tables",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-redshift-duckdb-extension": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T13:00:00Z",
+      "services": [
+        "redshift"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#0cbd0c7b-b5e5-4a57-9a08-c848ef151fb2",
+      "upstream_version": "2026-12-01T16:47:38Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-s3-files-mount-agents-outside-vpc": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T20:05:00Z",
+      "services": [
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-almppcp7tq9azkf9icgigt",
+      "upstream_version": "2026-11-29T23:52:45Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-s3-intelligent-tiering-default-storage-class": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#459b61e5-f91d-4cf1-92f3-a80955f33e32",
+      "upstream_version": "2026-11-29T23:31:47Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-s3-metadata-removes-monthly-fee-live-inventory-tables": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-kbgqi88quwfayrcp4nfjij",
+      "upstream_version": "2026-11-29T22:45:01Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-s3-storage-lens-supports-s3-tables-metrics": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-mjvmxar8auwh9wkmncjdxk",
+      "upstream_version": "2026-11-29T23:28:50Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-storage-lens-supports-s3-tables-metrics/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-s3-supports-reading-parts-multipart-uploads": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-pz5koytc3fsebbxwc821lp",
+      "upstream_version": "2026-11-29T23:26:59Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-amazon-s3-tables-direct-streaming-ingestion": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "s3"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-eao2g3eh1sduhop51wesaf",
+      "upstream_version": "2026-11-29T23:30:27Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-agent-registry-fleet-view-governance": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:00:00Z",
+      "services": [
+        "agent-registry"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#5833ce77-4684-4a0b-b022-3a69820ee8d9-1",
+      "upstream_version": "2026-12-01T16:57:34Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-assurance-ga": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:11:00Z",
+      "services": [
+        "assurance"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#announcing-aws-assurance-an-ai-powered-compliance-service-for-continuous-monitoring-and-audit-readiness",
+      "upstream_version": "2026-12-01T17:52:37Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-context-in-aws-quick": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:07:00Z",
+      "services": [
+        "context",
+        "quick"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#1798620d-7a85-4e13-8018-30bdec1dc1a4",
+      "upstream_version": "2026-12-01T17:00:18Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-in-aws-quick/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-context-is-now-generally-available": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "context"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-emdfnmvr9afriqeia3ytgo",
+      "upstream_version": "2026-12-01T15:44:10Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-drs-supports-ebs-multi-az": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T14:00:00Z",
+      "services": [
+        "drs",
+        "ebs"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#7b5ebb52-a5ed-43a1-8701-18861ab9d197",
+      "upstream_version": "2026-12-01T03:20:47Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-glue-61-lower-costs-lineage-iceberg": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T21:00:00Z",
+      "services": [
+        "glue"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#1881ac0d-e774-4fea-bf60-280b99d4bb5f",
+      "upstream_version": "2026-11-29T22:50:14Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-glue-data-catalog-lineage": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T22:49:00Z",
+      "services": [
+        "glue"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#aws-glue-data-catalog-now-supports-built-in-lineage-for-data-and-ai-assets",
+      "upstream_version": "2026-11-29T23:14:17Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-glue-data-catalog-semantic-search": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T18:29:00Z",
+      "services": [
+        "glue"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#aws-glue-data-catalog-now-supports-automatic-metadata-ingestion-annotation-and-semantic-search-for-your-datasets",
+      "upstream_version": "2026-11-29T22:56:06Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-glue-data-catalog-third-party-catalog-integrations": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T18:51:00Z",
+      "services": [
+        "glue"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#aws-glue-data-catalog-adds-snowflake-and-databricks-integrations-for-search-and-query",
+      "upstream_version": "2026-12-01T01:18:37Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-quick-docs-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:37:00Z",
+      "services": [
+        "quick"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#2cb71c55-eec7-4808-8224-f501d85171d2",
+      "upstream_version": "2026-11-30T06:39:01Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-quick-kiro-integration-shared-license": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T00:58:00Z",
+      "services": [
+        "kiro",
+        "quick"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#fcb18d89-9cae-4a71-8d73-e4f9ea7e47ad",
+      "upstream_version": "2026-11-30T06:38:55Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-quick-proactive-capabilities": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T02:51:00Z",
+      "services": [
+        "quick"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#73b1f021-67b8-48e5-8fe6-bf0f12944945",
+      "upstream_version": "2026-11-30T06:38:55Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-proactive-capabilities/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-aws-transform-ebs-adaptive-volumes": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T08:00:00Z",
+      "services": [
+        "ebs",
+        "transform"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#11cd59ea-cd87-4204-8135-43b5ca7f5579",
+      "upstream_version": "2026-12-01T03:24:04Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-bedrock-guardrails-stateful-guardrails-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T17:00:00Z",
+      "services": [
+        "bedrock"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#e486a144-b308-49e1-afb7-ebe1a104eadd",
+      "upstream_version": "2026-11-30T06:38:55Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-claude-managed-agents-amazon-bedrock-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T16:00:00Z",
+      "services": [
+        "bedrock"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#58ec8de4-c850-4efe-b12d-4462194c990c",
+      "upstream_version": "2026-12-01T18:47:58Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-cloudformation-cdk-proactive-controls": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T06:00:00Z",
+      "services": [
+        "cloudformation"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#aws-cloudformation-and-cdk-expand-aws-managed-proactive-controls-for-data-protection-and-business-continuity",
+      "upstream_version": "2026-11-30T06:58:28Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-cloudfront-european-sovereign-cloud": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-23T18:00:00Z",
+      "services": [
+        "cloudfront"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-2c7nscrlhl9sjwzetrqejd",
+      "upstream_version": "2026-11-23T22:57:20Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudfront-european-sovereign-cloud",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-cloudwatch-omni-agent-observability-v2": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "cloudwatch"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#6473b433-74b0-4d7f-a5c8-45ae140c7119",
+      "upstream_version": "2026-12-01T16:45:15Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-directory": {
+      "fetch_method": "json",
+      "license_class": "aws_site_terms",
+      "services": [
+        "agent-registry",
+        "agentcore",
+        "amplify",
+        "assurance",
+        "athena",
+        "bedrock",
+        "cloudformation",
+        "cloudfront",
+        "cloudwatch",
+        "context",
+        "drs",
+        "ebs",
+        "ec2",
+        "eks",
+        "elb",
+        "glue",
+        "interconnect",
+        "kiro",
+        "neptune-analytics",
+        "opensearch",
+        "private-ca",
+        "quick",
+        "rds",
+        "redshift",
+        "s3",
+        "transform"
+      ],
+      "type": "whats_new_directory",
+      "url": "https://aws.amazon.com/api/dirs/items/search?item.directoryId=whats-new-v2&sort_by=item.additionalFields.postDateTime&sort_order=desc&item.locale=en_US&size=200&page=0",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ebs-adaptive-volumes": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T17:01:00Z",
+      "services": [
+        "ebs"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-q1tubnmnklmvfxfgzdkngd",
+      "upstream_version": "2026-12-01T03:16:43Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ebs-multi-az-volumes": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T16:45:00Z",
+      "services": [
+        "ebs"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-ccpx7czzwpzdz2qy4xpswd",
+      "upstream_version": "2026-12-01T03:20:38Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ebs-trim-command-all-volume-types": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T08:00:00Z",
+      "services": [
+        "ebs"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#c277fdb2-7cc7-48df-8695-437b1de84aae",
+      "upstream_version": "2026-12-01T03:17:31Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ec2-c9a-instances-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T16:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-1xjmxyaqton9vczn2n836y",
+      "upstream_version": "2026-11-30T06:34:34Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-c9a-instances-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ec2-c9gn-instances-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-423df8db-c084-4713-a567-5971273adafd",
+      "upstream_version": "2026-12-01T15:44:10Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c9gn-instances-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ec2-m6-m5-pro-mac-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#71b6b3b2-b536-42df-aa76-44db9c31b3f2",
+      "upstream_version": "2026-12-01T15:50:01Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m6-m5-pro-mac-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-ec2-m9i-instances-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T16:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#2f4fc249-3716-46aa-bc6e-afebc8ba3f16",
+      "upstream_version": "2026-11-30T06:34:54Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-m9i-instances-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-eks-supports-iam-for-agents-preview": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "eks"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#278e40a8-ab9e-41f2-812b-5505c9d9af0e",
+      "upstream_version": "2026-12-01T16:45:19Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-elastic-load-balancing-for-envoy-generally-available": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-25T16:00:00Z",
+      "services": [
+        "elb"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-9bjdbfxb7gyv7wkczfavet",
+      "upstream_version": "2026-11-26T03:57:12Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-high-frequency-graviton5-ec2-x9gdz": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:08:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#51ec949e-9862-4a64-abd6-85e3839a2e0b",
+      "upstream_version": "2026-12-01T15:44:11Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/high-frequency-graviton5-ec2-x9gdz/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-interconnect-last-mile-ga-att": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T19:30:00Z",
+      "services": [
+        "interconnect"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#97ac6a12-eef8-4435-8a59-1dbbfdfb869e",
+      "upstream_version": "2026-11-30T19:41:06Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-memory-optimized-ec2-x9g-x9gd-instances": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T08:00:00Z",
+      "services": [
+        "ec2"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-na6jn4bhdt141pempxqiyv",
+      "upstream_version": "2026-12-01T16:32:16Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-opensearch-trillion-scale-vectors": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-29T20:18:00Z",
+      "services": [
+        "opensearch"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#amazon-opensearch-service-now-supports-trillion-scale-vector-search-with-fast-accurate-results",
+      "upstream_version": "2026-11-29T23:16:53Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-postgresql-19-amazon-rds-database-preview-environment": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-23T17:00:00Z",
+      "services": [
+        "rds"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#28a55564-9c82-4aa6-ad32-ec37bb897d67",
+      "upstream_version": "2026-11-24T17:07:52Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/postgresql-19-amazon-rds-database-preview-environment/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-private-ca-service-affiliated-mode": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T15:00:00Z",
+      "services": [
+        "private-ca"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-wpq3qgzry3l4khikq7wr5q",
+      "upstream_version": "2026-12-01T15:32:44Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-redshift-serverless-express-configuration": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-12-01T14:00:00Z",
+      "services": [
+        "redshift"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-cxce4bnmghkenefutgavkv",
+      "upstream_version": "2026-12-01T16:46:23Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/",
+      "version_signal": "dateUpdated"
+    },
+    "whats-new-reintroducing-aws-amplify-for-web-apps": {
+      "discovered_via": "whats-new-directory",
+      "fetch_method": "whats_new_json_item",
+      "license_class": "aws_site_terms",
+      "published_at": "2026-11-30T08:00:00Z",
+      "services": [
+        "amplify"
+      ],
+      "type": "whats_new_post",
+      "upstream_id": "whats-new-v2#launch-sjnn1gpekyjorhwdhq79ks",
+      "upstream_version": "2026-12-01T03:39:35Z",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/",
+      "version_signal": "dateUpdated"
+    }
+  }
+}
