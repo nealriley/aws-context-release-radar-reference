@@ -1,5 +1,6 @@
 # F2 Document ingestion pipeline
 
+[Pull request #3](https://github.com/nealriley/aws-context-release-radar-reference/pull/3)
 - [x] Fetch and normalize registered documents.
 - [x] Store current Markdown and provenance alongside immutable versions.
 - [x] Add a private storage bucket, CLI, and synthetic tests.
