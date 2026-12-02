@@ -36,7 +36,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 |---|---|---|---|---|
 | F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | done | Codespace, 2026-12-01 |
 | F1 | Source registry and corpus scoping | F0 | done | Codespace, 2026-12-01 |
-| F2 | Document ingestion pipeline (to S3) | F0, F1 | in-progress | OpenCode (local), 2026-12-02 |
+| F2 | Document ingestion pipeline (to S3) | F0, F1 | done | OpenCode (local), 2026-12-02 |
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | todo | |
 | F4 | Ontology | F0 (can start now) | todo | |
 | F5 | Knowledge layer: Managed KB and AWS Context | F2, F3, F4 | todo | |
@@ -89,13 +89,13 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F2. Document ingestion pipeline
 **Outcome:** a repeatable pipeline that fetches every registered document into S3 as normalised markdown with provenance sidecars and version history.
 
-- [ ] Fetchers: What's New JSON, blog RSS/HTML, aboutamazon (respect `Crawl-delay: 10`), docs `.md`, docs release-notes RSS.
-- [ ] Normalise to markdown. SHA-256 of the normalised content is the version. Skip unchanged documents; keep prior versions (S3 versioning plus a version key).
-- [ ] `.metadata.json` sidecar per document: `source_url`, `source_type`, `published_at` (NUMBER), `retrieved_at` (NUMBER),
+- [x] Fetchers: What's New JSON, blog RSS/HTML, aboutamazon (respect `Crawl-delay: 10`), docs `.md`, docs release-notes RSS.
+- [x] Normalise to markdown. SHA-256 of the normalised content is the version. Skip unchanged documents; keep prior versions (S3 versioning plus a version key).
+- [x] `.metadata.json` sidecar per document: `source_url`, `source_type`, `published_at` (NUMBER), `retrieved_at` (NUMBER),
       `content_sha256`, `source_version` (ETag/dateUpdated), `services` (STRING_LIST), `release_status` if known. Stay within KB limits.
-- [ ] S3 layout and a CDK storage stack (versioned, encrypted, private; lifecycle rules).
-- [ ] Run as a local CLI first. Add a scheduled run (EventBridge to Lambda or Step Functions) once stable.
-- [ ] Tests with recorded fixtures. **Fixtures must not include AWS marketing text in git**: use synthetic samples.
+- [x] S3 layout and a CDK storage stack (versioned, encrypted, private; lifecycle rules).
+- [x] Run as a local CLI first. Add a scheduled run (EventBridge to Lambda or Step Functions) once stable.
+- [x] Tests with recorded fixtures. **Fixtures must not include AWS marketing text in git**: use synthetic samples.
 
 **Done when:** one command fetches the full registry into S3, a re-run is idempotent, and a changed source produces a new version without overwriting the old one.
 

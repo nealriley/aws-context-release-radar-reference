@@ -3,6 +3,7 @@ from math import isfinite
 
 from aws_cdk import App, CfnOutput, Duration, Environment, Stack, Tags, aws_s3
 from budget import MonthlyBudget
+from scheduled_ingestion import add_ingestion_schedule
 
 
 def main():
@@ -29,6 +30,9 @@ def main():
     CfnOutput(storage, "DocumentBucketName", value=bucket.bucket_name)
     for name in ("Knowledge", "Service", "Edge"):
         Stack(app, name, env=environment)
+
+    if asset := app.node.try_get_context("ingestionAsset"):
+        add_ingestion_schedule(Stack(app, "Ingestion", env=environment), bucket, asset)
 
     email = app.node.try_get_context("budgetEmail")
     amount = app.node.try_get_context("budgetUsd")
