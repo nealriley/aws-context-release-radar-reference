@@ -12,6 +12,8 @@ The synthetic tests cover changed content and recovery after an interrupted curr
 
 ### Live S3 verification, 2026-12-02
 
+[Pull request #5](https://github.com/nealriley/aws-context-release-radar-reference/pull/5)
+
 Bootstrapped CDK and deployed `Storage` in `us-east-1`. All passes used the same `DocumentBucketName` output.
 
 | Pass | Written | Unchanged | Failed |
