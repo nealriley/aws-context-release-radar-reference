@@ -6,6 +6,11 @@ build-backend = "setuptools.build_meta"
 name = "aws-context-release-radar"
 version = "0.1.0"
 requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.40,<2",
+    "defusedxml>=0.7,<1",
+    "markdownify>=1.2,<2",
+]
 
 [dependency-groups]
 dev = [

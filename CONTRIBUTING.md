@@ -72,3 +72,22 @@ Use an approved recipient and budget limit. The generated template and CDK assem
 3. Open a PR to `main`. Link it in the notes and mark the family `done` once its criteria are met.
 
 Follow the hard rules in [CLAUDE.md](CLAUDE.md). Keep account IDs, SSO URLs, email addresses, credentials and fetched AWS corpus content out of tracked files, commits, PRs and issues. Use placeholders in examples and keep private notes in the ignored `CLAUDE.local.md`. The hook and CI check scan file contents from the Git index, including staged changes. Review contributions for credentials and corpus content before publishing.
+
+## Document ingestion
+
+From the repository root, fetch the registered documents and validate the Markdown and sidecars without AWS credentials.
+
+```sh
+uv run --locked python -m ingest --dry-run
+```
+
+After obtaining deployment approval, deploy the `Storage` stack and pass its `DocumentBucketName` output to the same CLI. Use a principal with `s3:ListBucket`, `s3:GetObject`, and `s3:PutObject` on the applicable bucket and keys.
+
+```sh
+npx --no-install cdk deploy Storage
+uv run --locked python -m ingest --bucket "$DOCUMENT_BUCKET"
+```
+
+Run one writer per bucket and start Bedrock sync after ingestion exits successfully. Bedrock should index only `current/`. Every document has a typed `.md.metadata.json` sidecar. The `versions/<source-id>/<sha256>.md` pair preserves each distinct content version and its first observed metadata. Unchanged pairs incur no S3 writes. Rerunning repairs an interrupted publication. The CLI reports failed source IDs and exits nonzero if any document fails.
+
+The registry's directory and blog feeds support discovery. Their selected items, the briefing, linked Markdown docs, and in-window release notes become documents. Pricing and regional catalogs feed the structured-facts pipeline. Dates use Unix seconds. A source without a published date has no `published_at` attribute.

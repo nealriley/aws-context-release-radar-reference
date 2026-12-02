@@ -66,7 +66,7 @@
       "additionalProperties": false,
       "required": ["type", "url", "fetch_method", "license_class", "version_signal", "services"],
       "properties": {
-        "type": {"enum": ["whats_new_directory", "whats_new_post", "event_briefing", "news_blog_feed", "news_blog_post", "documentation", "price_list_index", "price_list_offer", "regional_table", "ssm_catalog"]},
+        "type": {"enum": ["whats_new_directory", "whats_new_post", "event_briefing", "news_blog_feed", "news_blog_post", "documentation", "docs_release_notes", "price_list_index", "price_list_offer", "regional_table", "ssm_catalog"]},
         "url": {"$ref": "#/$defs/url"},
         "fetch_method": {"enum": ["json", "whats_new_json_item", "html_json_ld", "html", "rss", "markdown", "ssm"]},
         "license_class": {"enum": ["aws_site_terms", "aboutamazon_restricted", "regional_table_restricted", "aws_service_metadata", "aws_docs_cc_by_sa_4"]},
@@ -87,6 +87,10 @@
         {
           "if": {"properties": {"type": {"const": "documentation"}}},
           "then": {"properties": {"url": {"pattern": "^https://docs[.]aws[.]amazon[.]com/[^?#]+[.]md$"}, "fetch_method": {"const": "markdown"}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "docs_release_notes"}}},
+          "then": {"properties": {"fetch_method": {"const": "rss"}}}
         },
         {
           "if": {"properties": {"type": {"const": "ssm_catalog"}}},

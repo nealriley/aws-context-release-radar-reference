@@ -1,14 +1,33 @@
 import os
 from math import isfinite
 
-from aws_cdk import App, Environment, Stack, Tags
+from aws_cdk import App, CfnOutput, Duration, Environment, Stack, Tags, aws_s3
 from budget import MonthlyBudget
 
 
 def main():
     app = App()
     environment = Environment(account=os.getenv("CDK_DEFAULT_ACCOUNT"), region="us-east-1")
-    for name in ("Storage", "Knowledge", "Service", "Edge"):
+    storage = Stack(app, "Storage", env=environment)
+    bucket = aws_s3.Bucket(
+        storage,
+        "DocumentCorpus",
+        encryption=aws_s3.BucketEncryption.S3_MANAGED,
+        block_public_access=aws_s3.BlockPublicAccess.BLOCK_ALL,
+        enforce_ssl=True,
+        versioned=True,
+        lifecycle_rules=[
+            aws_s3.LifecycleRule(
+                abort_incomplete_multipart_upload_after=Duration.days(7),
+            ),
+            aws_s3.LifecycleRule(
+                prefix="current/",
+                noncurrent_version_expiration=Duration.days(90),
+            ),
+        ],
+    )
+    CfnOutput(storage, "DocumentBucketName", value=bucket.bucket_name)
+    for name in ("Knowledge", "Service", "Edge"):
         Stack(app, name, env=environment)
 
     email = app.node.try_get_context("budgetEmail")

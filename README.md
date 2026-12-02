@@ -1,6 +1,6 @@
 # Managed Context — AWS reference architecture
 
-> **Status:** research and technical validation (M1). Nothing is deployable yet.
+> **Status:** document ingestion is available for local validation. The knowledge layer and public MCP are planned.
 
 A reference architecture for **managed context infrastructure**: a continuously maintained, source-grounded,
 permission-aware knowledge layer that any MCP-compatible agent can consume, whichever agent harness it runs in.
@@ -41,6 +41,8 @@ SSM params       ┘                                status, sources)        Exec
 | Consumption | Public read-only MCP via AgentCore Gateway; private MCP for customer deployments |
 
 Design decisions are in [docs/decisions.md](docs/decisions.md). Research and citations are in [docs/research/](docs/research/).
+
+See [document ingestion](CONTRIBUTING.md#document-ingestion) to validate the corpus locally or write it to an approved S3 bucket.
 
 ## Milestones
 

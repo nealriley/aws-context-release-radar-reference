@@ -1360,6 +1360,16 @@
       "url": "https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.md",
       "version_signal": "etag_last_modified_or_sha256"
     },
+    "docs-cloudfront-release-notes": {
+      "fetch_method": "rss",
+      "license_class": "aws_docs_cc_by_sa_4",
+      "services": [
+        "cloudfront"
+      ],
+      "type": "docs_release_notes",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/amazon-cf-doc-releases.rss",
+      "version_signal": "pubDate"
+    },
     "docs-context-latest-userguide-what-is-service-md": {
       "fetch_method": "markdown",
       "license_class": "aws_docs_cc_by_sa_4",

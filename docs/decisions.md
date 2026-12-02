@@ -65,3 +65,9 @@ statements, never overwrites. Context change sets and curation policies are the 
 
 Use **Python** for ingestion, the MCP server and evaluation (it matches the MCP Python SDK v2 and Strands), and **AWS CDK in
 Python** for infrastructure, so it's one language for contributors.
+
+## D9. Store current documents and immutable content versions in separate prefixes
+
+The Managed Knowledge Base connector will index `current/`. Keep each distinct normalized Markdown document and its first observed provenance in `versions/<source-id>/<sha256>.md` and its sidecar. S3 keeps the explicit history while the bucket lifecycle expires redundant noncurrent versions under `current/` after 90 days. Retain the bucket on stack deletion.
+
+Publish a complete archival pair before updating the current pair. Use a single writer and run Bedrock sync only after successful ingestion because the two S3 objects publish separately. A rerun repairs an interrupted publication. [Managed Knowledge Base S3 connector](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-s3.html)
