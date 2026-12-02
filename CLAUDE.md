@@ -34,3 +34,9 @@ knowledge graph built on AWS Context, Bedrock Managed Knowledge Base, S3 Tables 
 - Region `us-east-1` unless told otherwise. Use the default AWS profile; `readonly` exists for safe exploration.
 - Python for code. Use AWS CDK in Python for infrastructure (see D8).
 - Ask before creating billable AWS resources, and tag everything with `project=managed-context`.
+
+## Session handoff
+
+- Read [NEXT_PROMPT.md](NEXT_PROMPT.md) at the start of each session. If it contains a handoff, verify the current state and resume the pending work, subject to the user's latest instructions and any required approvals.
+- Keep `NEXT_PROMPT.md` empty by default. When work must continue in another session, record the last verified milestone, the next action, and any blocker. Keep sign-in links, device codes, credentials, and other private details out of the file.
+- Clear the file when the pending work is complete or the user cancels it. Keep the empty file tracked.
