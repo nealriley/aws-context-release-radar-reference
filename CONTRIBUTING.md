@@ -91,3 +91,14 @@ uv run --locked python -m ingest --bucket "$DOCUMENT_BUCKET"
 Run one writer per bucket and start Bedrock sync after ingestion exits successfully. Bedrock should index only `current/`. Every document has a typed `.md.metadata.json` sidecar. The `versions/<source-id>/<sha256>.md` pair preserves each distinct content version and its first observed metadata. Unchanged pairs incur no S3 writes. Rerunning repairs an interrupted publication. The CLI reports failed source IDs and exits nonzero if any document fails.
 
 The registry's directory and blog feeds support discovery. Their selected items, the briefing, linked Markdown docs, and in-window release notes become documents. Pricing and regional catalogs feed the structured-facts pipeline. Dates use Unix seconds. A source without a published date has no `published_at` attribute.
+
+### Scheduled document ingestion
+
+From the repository root, package the locked runtime dependencies and registry, then synthesize the optional `Ingestion` stack:
+
+```sh
+asset=$(scripts/package-ingestion.sh)
+npx --no-install cdk synth Ingestion --no-lookups --quiet -c "ingestionAsset=$asset"
+```
+
+After deployment approval, use `cdk deploy Ingestion` with the same context option. Rebuild the asset for registry or code changes. EventBridge invokes the writer daily at 04:00 UTC. Lambda runs one invocation at a time, with a 15-minute timeout and no automatic retries. Check the function's CloudWatch logs for counts and failed source IDs. Before running the CLI against this bucket, disable the rule and confirm the scheduled writer is idle. A subsequent run repairs a partial publication.

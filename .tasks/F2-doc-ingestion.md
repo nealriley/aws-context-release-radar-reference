@@ -6,7 +6,8 @@
 - [x] Add a private storage bucket, CLI, and synthetic tests.
 - [x] Verify a full run and an unchanged rerun against deployed S3 in `us-east-1`.
 - [x] Import 121 live documents through the S3 SDK against an emulator and verify that all 121 are unchanged on rerun.
-- [ ] Add scheduled ingestion after the deployed run is stable.
+- [x] Implement and synthesize the optional daily EventBridge-to-Lambda ingestion stack.
+- [ ] Verify a scheduled invocation against the deployed corpus after deployment approval.
 
 The synthetic tests cover changed content and recovery after an interrupted current-pair update. CDK synthesis confirmed versioning, encryption, public access blocks, and lifecycle rules.
 
