@@ -36,7 +36,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 |---|---|---|---|---|
 | F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | done | Codespace, 2026-12-01 |
 | F1 | Source registry and corpus scoping | F0 | done | Codespace, 2026-12-01 |
-| F2 | Document ingestion pipeline (to S3) | F0, F1 | in-progress | Codespace, 2026-12-02 |
+| F2 | Document ingestion pipeline (to S3) | F0, F1 | in-progress | OpenCode (local), 2026-12-02 |
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | todo | |
 | F4 | Ontology | F0 (can start now) | todo | |
 | F5 | Knowledge layer: Managed KB and AWS Context | F2, F3, F4 | todo | |
