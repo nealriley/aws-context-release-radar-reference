@@ -8,7 +8,16 @@
 - [x] Deploy `Facts` in `us-east-1`. On 2026-12-03 CloudFormation reported `CREATE_COMPLETE`; the S3 Tables API listed all six expected tables under `release_radar` and confirmed `ICEBERG` format and `project=managed-context` on each.
 - [x] Implement a bounded Athena insert-only `MERGE` loader sharing the CDK table schemas. Smoke-tested SQL generation with the live AWSContext price offer.
 - [x] Configure bucket-scoped Glue access and managed Athena results; verify live price insertion, replay and cited price SQL.
-- [ ] Produce registry dimension rows, load the remaining facts, and verify availability and conflict SQL.
+- [x] Load registry dimensions, both regional catalogs and curated announcement claims; verify cited availability and catalog-gap SQL.
+- [ ] Extend live price coverage beyond the validated AWSContext offer; the pricing extractor supports one registered offer per invocation.
+
+### Live registry and availability milestone (2026-12-03)
+
+`python -m facts.registry --table services` (also `announcements` and `sources`) reads the committed registry from Git and cites the immutable revision. Materialize its JSON Lines and the `facts.announcements`, `facts.regional` and `facts.ssm` outputs before loading. Thirteen insert-only merges loaded 1,752 rows. Across all six live tables the counts matched the distinct statement IDs: 26 services, 65 announcement/service associations, 150 sources, 1,455 availability observations, 56 release statuses and 15 price dimensions.
+
+[`ga_region_examples.sql`](../src/facts/sql/ga_region_examples.sql) returned the AWS Context GA and EC2 C9gd additional-regions announcements for `eu-west-1`, with citations. Those are announcement-level observations from the same document version, not a blanket GA determination for every EC2 feature.
+
+[`catalog_gaps.sql`](../src/facts/sql/catalog_gaps.sql) compared the initial complete regional-table and SSM extracts, using Athena execution parameters `TIMESTAMP '2026-12-03 04:26:32.754'` and `TIMESTAMP '2026-12-03 04:26:33.021'` respectively. It found 68 service/region pairs listed only by SSM and 13 only by the regional table in the registered corpus. The parameters identify the first loads, not arbitrary refreshes: unchanged statements preserve their first observation time. Tracking membership in subsequent complete snapshots requires separate snapshot membership records.
 
 ### First live Athena milestone (2026-12-03)
 
