@@ -1,0 +1,68 @@
+from aws_cdk import CfnOutput
+from aws_cdk import aws_bedrock as bedrock
+from aws_cdk import aws_iam as iam
+
+
+def add_document_knowledge_base(stack, bucket):
+    role = iam.Role(
+        stack,
+        "DocumentReader",
+        assumed_by=iam.ServicePrincipal("bedrock.amazonaws.com").with_conditions(
+            {
+                "StringEquals": {"aws:SourceAccount": stack.account},
+                "ArnLike": {
+                    "aws:SourceArn": stack.format_arn(
+                        service="bedrock", resource="knowledge-base", resource_name="*"
+                    )
+                },
+            }
+        ),
+        inline_policies={
+            "ReadCorpus": iam.PolicyDocument(
+                statements=[
+                    iam.PolicyStatement(
+                        actions=["s3:ListBucket"], resources=[bucket.bucket_arn]
+                    ),
+                    iam.PolicyStatement(
+                        actions=["s3:GetObject"],
+                        resources=[bucket.arn_for_objects("current/*")],
+                    ),
+                ]
+            )
+        },
+    )
+    kb = bedrock.CfnKnowledgeBase(
+        stack,
+        "ReleaseRadar",
+        name="release-radar",
+        role_arn=role.role_arn,
+        knowledge_base_configuration=bedrock.CfnKnowledgeBase.KnowledgeBaseConfigurationProperty(
+            type="MANAGED",
+            managed_knowledge_base_configuration=bedrock.CfnKnowledgeBase.ManagedKnowledgeBaseConfigurationProperty(
+                embedding_model_type="MANAGED"
+            ),
+        ),
+    )
+    source = bedrock.CfnDataSource(
+        stack,
+        "CurrentDocuments",
+        name="release-radar-current",
+        knowledge_base_id=kb.attr_knowledge_base_id,
+        data_deletion_policy="DELETE",
+        data_source_configuration=bedrock.CfnDataSource.DataSourceConfigurationProperty(
+            type="MANAGED_KNOWLEDGE_BASE_CONNECTOR",
+            managed_knowledge_base_connector_configuration=bedrock.CfnDataSource.ManagedKnowledgeBaseConnectorConfigurationProperty(
+                connector_parameters={
+                    "type": "S3",
+                    "version": "1",
+                    "connectionConfiguration": {
+                        "bucketName": bucket.bucket_name,
+                        "bucketOwnerAccountId": stack.account,
+                    },
+                    "filterConfiguration": {"inclusionPrefixes": ["current/"]},
+                },
+            ),
+        ),
+    )
+    CfnOutput(stack, "KnowledgeBaseId", value=kb.attr_knowledge_base_id)
+    CfnOutput(stack, "DocumentDataSourceId", value=source.attr_data_source_id)

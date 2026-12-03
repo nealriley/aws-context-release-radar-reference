@@ -4,6 +4,7 @@ from math import isfinite
 from aws_cdk import App, CfnOutput, Duration, Environment, Stack, Tags, aws_s3
 from budget import MonthlyBudget
 from fact_storage import add_fact_storage
+from knowledge import add_document_knowledge_base
 from scheduled_ingestion import add_ingestion_schedule
 
 
@@ -30,7 +31,8 @@ def main():
     )
     CfnOutput(storage, "DocumentBucketName", value=bucket.bucket_name)
     add_fact_storage(Stack(app, "Facts", env=environment))
-    for name in ("Knowledge", "Service", "Edge"):
+    add_document_knowledge_base(Stack(app, "Knowledge", env=environment), bucket)
+    for name in ("Service", "Edge"):
         Stack(app, name, env=environment)
 
     if asset := app.node.try_get_context("ingestionAsset"):
