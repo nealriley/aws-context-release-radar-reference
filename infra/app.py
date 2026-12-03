@@ -3,6 +3,7 @@ from math import isfinite
 
 from aws_cdk import App, CfnOutput, Duration, Environment, Stack, Tags, aws_s3
 from budget import MonthlyBudget
+from fact_storage import add_fact_storage
 from scheduled_ingestion import add_ingestion_schedule
 
 
@@ -28,6 +29,7 @@ def main():
         ],
     )
     CfnOutput(storage, "DocumentBucketName", value=bucket.bucket_name)
+    add_fact_storage(Stack(app, "Facts", env=environment))
     for name in ("Knowledge", "Service", "Edge"):
         Stack(app, name, env=environment)
 
