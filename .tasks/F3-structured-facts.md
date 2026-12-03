@@ -9,7 +9,15 @@
 - [x] Implement a bounded Athena insert-only `MERGE` loader sharing the CDK table schemas. Smoke-tested SQL generation with the live AWSContext price offer.
 - [x] Configure bucket-scoped Glue access and managed Athena results; verify live price insertion, replay and cited price SQL.
 - [x] Load registry dimensions, both regional catalogs and curated announcement claims; verify cited availability and catalog-gap SQL.
-- [ ] Extend live price coverage beyond the validated AWSContext offer; the pricing extractor supports one registered offer per invocation.
+- [x] Verify live price coverage for every distinct registered offer.
+
+### Registered-offer price coverage (2026-12-03)
+
+`uv run --locked python -m facts.pricing --all-offers --limit-per-offer 100` reads up to the first 100 USD dimensions per registered offer in CSV order. This is an offer-coverage sample, not a full inventory of SKUs, regions or tiers. Use `--offer CODE` without a limit for the complete single-offer stream. The EC2 offer is shared by EC2 and EBS and is fetched once.
+
+The sample contained 1,841 distinct statement IDs across all 24 offers. Ten insert-only merges added 1,826 rows; the 15 AWSContext statements already existed. Athena's per-offer row and distinct-ID counts matched the extracted sample. [`missing_offer_price.sql`](../src/facts/sql/missing_offer_price.sql) found one service without a registered offer (`assurance`) and no registered offer without a loaded price. This reports a coverage gap, not a zero-dollar price.
+
+Replaying the same materialized file executed ten merges, each reporting zero inserted rows.
 
 ### Live registry and availability milestone (2026-12-03)
 

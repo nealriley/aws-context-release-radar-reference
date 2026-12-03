@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 from datetime import UTC, datetime
+from itertools import islice
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -57,27 +58,48 @@ def statements(lines, offer, url, observed_at):
         }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--registry", type=Path, default=Path("registry/corpus.json"))
-    parser.add_argument("--offer", required=True, help="Registered pricing offer code")
-    args = parser.parse_args()
-    registry = json.loads(args.registry.read_text())
-    for service in registry["services"].values():
-        if service.get("pricing_offer") == args.offer:
-            source = registry["sources"][service["pricing_source"]]
-            break
-    else:
-        parser.error(f"Unregistered pricing offer: {args.offer}")
+def fetch_offer(offer, source, limit):
     base, extension = source["url"].rsplit(".", 1)
     if extension != "json" or source["type"] != "price_list_offer":
-        parser.error("Expected a registered bulk JSON offer URL")
+        raise ValueError("Expected a registered bulk JSON offer URL")
     url = base + ".csv"
     with (
         urlopen(url, timeout=60) as response,
         io.TextIOWrapper(response, encoding="utf-8-sig", newline="") as lines,
     ):
-        for row in statements(lines, args.offer, url, datetime.now(UTC).isoformat()):
+        yield from islice(
+            statements(lines, offer, url, datetime.now(UTC).isoformat()), limit
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--registry", type=Path, default=Path("registry/corpus.json"))
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--offer", help="Registered pricing offer code")
+    selection.add_argument(
+        "--all-offers", action="store_true", help="Sample every registered offer once"
+    )
+    parser.add_argument(
+        "--limit-per-offer", type=int, help="Maximum USD rows in source order"
+    )
+    args = parser.parse_args()
+    if args.limit_per_offer is not None and args.limit_per_offer < 1:
+        parser.error("--limit-per-offer must be positive")
+    if args.all_offers and args.limit_per_offer is None:
+        parser.error("--all-offers requires --limit-per-offer")
+    registry = json.loads(args.registry.read_text())
+    offers = {
+        service["pricing_offer"]: service["pricing_source"]
+        for service in registry["services"].values()
+        if service.get("pricing_offer")
+    }
+    if args.offer and args.offer not in offers:
+        parser.error(f"Unregistered pricing offer: {args.offer}")
+    for offer in [args.offer] if args.offer else sorted(offers):
+        for row in fetch_offer(
+            offer, registry["sources"][offers[offer]], args.limit_per_offer
+        ):
             print(json.dumps(row))
 
 
