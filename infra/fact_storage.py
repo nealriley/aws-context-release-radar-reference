@@ -1,4 +1,4 @@
-from aws_cdk import CfnOutput, RemovalPolicy, aws_s3tables
+from aws_cdk import CfnOutput, RemovalPolicy, aws_athena, aws_s3tables
 
 from facts.schema import FIELDS, PROVENANCE
 
@@ -48,3 +48,15 @@ def add_fact_storage(stack):
         table.add_resource_dependency(namespace)
         table.apply_removal_policy(RemovalPolicy.RETAIN)
     CfnOutput(stack, "FactTableBucketArn", value=bucket.attr_table_bucket_arn)
+    aws_athena.CfnWorkGroup(
+        stack,
+        "FactQueries",
+        name="managed-context-facts",
+        work_group_configuration=aws_athena.CfnWorkGroup.WorkGroupConfigurationProperty(
+            enforce_work_group_configuration=True,
+            bytes_scanned_cutoff_per_query=100 * 1024 * 1024,
+            managed_query_results_configuration=aws_athena.CfnWorkGroup.ManagedQueryResultsConfigurationProperty(
+                enabled=True
+            ),
+        ),
+    )
