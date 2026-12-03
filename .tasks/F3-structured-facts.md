@@ -7,7 +7,21 @@
 - [x] Define the `Facts` CDK stack: a retained table bucket, `release_radar` namespace and six Iceberg tables.
 - [x] Deploy `Facts` in `us-east-1`. On 2026-12-03 CloudFormation reported `CREATE_COMPLETE`; the S3 Tables API listed all six expected tables under `release_radar` and confirmed `ICEBERG` format and `project=managed-context` on each.
 - [x] Implement a bounded Athena insert-only `MERGE` loader sharing the CDK table schemas. Smoke-tested SQL generation with the live AWSContext price offer.
-- [ ] Configure Glue catalog access and Athena query results, produce registry dimension rows, and verify live insert, replay, sample SQL and conflict reporting.
+- [x] Configure bucket-scoped Glue access and managed Athena results; verify live price insertion, replay and cited price SQL.
+- [ ] Produce registry dimension rows, load the remaining facts, and verify availability and conflict SQL.
+
+### First live Athena milestone (2026-12-03)
+
+Deploy `Facts`, then run `uv run --locked python scripts/configure_facts_catalog.py`. The `managed-context-facts` Glue catalog exposes the project table bucket directly; the like-named Athena workgroup enforces managed results and a 100 MiB per-query scan limit. The `primary` workgroup is unchanged.
+
+Four Athena queries verified the price path. The first merge inserted 15 rows from one AWSContext offer snapshot; replaying the same file inserted zero. A count returned 15 rows and 15 distinct statement IDs. The following query returned two paid dimensions with their source URLs:
+
+```sql
+SELECT sku, usd, unit, source_url
+FROM release_radar.price_statements
+WHERE offer_code = 'AWSContext' AND region = 'eu-west-1' AND usd > 0
+ORDER BY sku;
+```
 
 To preview a load without submitting queries:
 
