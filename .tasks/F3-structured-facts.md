@@ -6,7 +6,19 @@
 - [x] Emit the registry's curated announcement status and region observations with the matching document provenance: `uv run --locked python -m facts.announcements --bucket "$DOCUMENT_BUCKET"`.
 - [x] Define the `Facts` CDK stack: a retained table bucket, `release_radar` namespace and six Iceberg tables.
 - [x] Deploy `Facts` in `us-east-1`. On 2026-12-03 CloudFormation reported `CREATE_COMPLETE`; the S3 Tables API listed all six expected tables under `release_radar` and confirmed `ICEBERG` format and `project=managed-context` on each.
-- [ ] Configure Glue catalog access, implement append-only loading and verify the sample SQL and conflict view.
+- [x] Implement a bounded Athena insert-only `MERGE` loader sharing the CDK table schemas. Smoke-tested SQL generation with the live AWSContext price offer.
+- [ ] Configure Glue catalog access and Athena query results, produce registry dimension rows, and verify live insert, replay, sample SQL and conflict reporting.
+
+To preview a load without submitting queries:
+
+```sh
+uv run --locked python -m facts.pricing --offer AWSContext |
+  uv run --locked python -m facts.load --table price_statements
+```
+
+Pass `--table announcement_claims` for the mixed output of `facts.announcements`, or `--table availability_statements` for either regional catalog. For live runs, first materialize and validate the complete extractor output outside git, then redirect that file to the loader. Use one writer per table. Add `--execute --catalog "$CATALOG" --workgroup "$WORKGROUP" --max-queries N` after reviewing the planned query count. Each batch commits separately; rerun the input after a failure to fill missing rows. The match key is `statement_id` and there is no update clause. An interrupted client can leave its last query running; check the printed execution ID before replay.
+
+Read-only preflight found only the `primary` Athena workgroup, using engine v3 without managed results or an output location. Configure a project-specific workgroup rather than changing the account default.
 
 The live regional table on 2026-12-02 yielded 687 distinct statements for 22 registered services across 37 regions. `listed` means the service appears in the catalog, not that a specific feature is generally available. Missing catalog rows emit no negative claims. The catalog does not supply a publication date for each listing. The statement ID is stable across repeated observations of the same source version so a loader can preserve the first observation.
 
