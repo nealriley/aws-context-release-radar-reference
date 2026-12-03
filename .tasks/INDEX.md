@@ -121,13 +121,13 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F4. Ontology
 **Outcome:** a published AWS Context ontology that models services, announcements, sources and claims well enough to answer the demo questions.
 
-- [ ] Seed `ontology/release-radar.ttl` (OWL/Turtle). Classes:
+- [x] Seed `ontology/release-radar.ttl` (OWL/Turtle). Classes:
   - Service, Feature, Announcement, Region
   - ReleaseStatus (Preview/GA), PricingDimension
   - Source (with type)
   - AvailabilityStatement, PriceStatement, PerformanceClaim, IndependentMeasurement
-- [ ] Relationships: `announces`, `availableIn`, `pricedBy`, `supportedBy` (Source), `contradicts`, `dependsOn`, `partOf`.
-- [ ] Stay within KB-extraction limits (≤128 classes, ≤49 properties per class). Validate the Turtle in CI.
+- [x] Relationships: `announces`, `availableIn`, `pricedBy`, `supportedBy` (Source), `contradicts`, `dependsOn`, `partOf`.
+- [x] Stay within KB-extraction limits (≤128 classes, ≤49 properties per class). Validate the Turtle in CI.
 - [ ] Experiment: run ontology **induction** over about 10 corpus documents with the seed, and compare the proposed draft to the seed.
 - [ ] Publish (published means immutable). Iterate while it's a draft.
 
