@@ -1,3 +1,7 @@
+import json
+import sys
+
+from facts import pricing
 from facts.pricing import statements
 
 
@@ -19,3 +23,30 @@ def test_bulk_offer_preserves_versioned_tier_and_exact_decimal():
     lines[1] = "Version,2"
     (updated,) = statements(lines, "Demo", "https://example.org/demo.csv", "later")
     assert first["statement_id"] != updated["statement_id"]
+
+
+def test_sample_shared_offer_once(tmp_path, monkeypatch, capsys):
+    registry = tmp_path / "registry.json"
+    ref = {"pricing_offer": "Demo", "pricing_source": "price"}
+    registry.write_text(
+        json.dumps({"services": {"a": ref, "b": ref}, "sources": {"price": {}}})
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "pricing",
+            "--registry",
+            str(registry),
+            "--all-offers",
+            "--limit-per-offer",
+            "1",
+        ],
+    )
+    monkeypatch.setattr(
+        pricing,
+        "fetch_offer",
+        lambda offer, source, limit: [{"offer": offer, "limit": limit}],
+    )
+    pricing.main()
+    assert json.loads(capsys.readouterr().out) == {"offer": "Demo", "limit": 1}

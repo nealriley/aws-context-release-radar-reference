@@ -37,7 +37,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 | F0 | Foundations: repo tooling, IaC skeleton, guardrails | — | done | Codespace, 2026-12-01 |
 | F1 | Source registry and corpus scoping | F0 | done | Codespace, 2026-12-01 |
 | F2 | Document ingestion pipeline (to S3) | F0, F1 | done | OpenCode (local), 2026-12-02 |
-| F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | in-progress | OpenCode (local), 2026-12-02 |
+| F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | done | OpenCode (local), 2026-12-02 |
 | F4 | Ontology | F0 (can start now) | todo | |
 | F5 | Knowledge layer: Managed KB and AWS Context | F2, F3, F4 | todo | |
 | F6 | Service layer: curated MCP server | F0 (mock engine); F5 for real | todo | |
@@ -102,19 +102,19 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F3. Structured facts
 **Outcome:** exact, queryable facts in S3 Tables that AWS Context graphs **for free** and can answer with `ExecuteSql`.
 
-- [ ] Tables (Iceberg on S3 Tables, in the Glue catalog):
+- [x] Tables (Iceberg on S3 Tables, in the Glue catalog):
   - `services`
   - `announcements`
   - `availability_statements` (service, region, status, source, observed_at)
   - `price_statements` (service, sku, unit, usd, region, source, effective_date)
   - `release_status_statements`
   - `sources`
-- [ ] Loaders:
+- [x] Loaders:
   - Price List Bulk API for the registered offer codes
   - the regional table JSON, plus SSM global-infrastructure parameters
   - region and status statements extracted from What's New `postBody`, for launches the other sources don't cover yet
-- [ ] **Statements are append-only** (D7). A disagreement between sources is visible as conflicting rows, never resolved by overwriting.
-- [ ] A view or query that lists conflicts: same service and region with different status, or a missing price.
+- [x] **Statements are append-only** (D7). A disagreement between sources is visible as conflicting rows, never resolved by overwriting.
+- [x] A view or query that lists conflicts: same service and region with different status, or a missing price.
 
 **Done when:** tables exist and load repeatably, and sample SQL answers "which corpus services are GA in eu-west-1" and "what's the unit price of X", with the source of each row.
 
