@@ -5,7 +5,8 @@
 - [x] Stream USD price dimensions one registered offer at a time: `uv run --locked python -m facts.pricing --offer AWSContext`.
 - [x] Emit the registry's curated announcement status and region observations with the matching document provenance: `uv run --locked python -m facts.announcements --bucket "$DOCUMENT_BUCKET"`.
 - [x] Define the `Facts` CDK stack: a retained table bucket, `release_radar` namespace and six Iceberg tables.
-- [ ] Deploy `Facts` after approval, configure Glue catalog access, implement append-only loading and verify the sample SQL and conflict view.
+- [x] Deploy `Facts` in `us-east-1`. On 2026-12-03 CloudFormation reported `CREATE_COMPLETE`; the S3 Tables API listed all six expected tables under `release_radar` and confirmed `ICEBERG` format and `project=managed-context` on each.
+- [ ] Configure Glue catalog access, implement append-only loading and verify the sample SQL and conflict view.
 
 The live regional table on 2026-12-02 yielded 687 distinct statements for 22 registered services across 37 regions. `listed` means the service appears in the catalog, not that a specific feature is generally available. Missing catalog rows emit no negative claims. The catalog does not supply a publication date for each listing. The statement ID is stable across repeated observations of the same source version so a loader can preserve the first observation.
 
