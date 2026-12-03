@@ -1,0 +1,55 @@
+@prefix rr: <https://github.com/nealriley/aws-context-release-radar-reference/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rr:ReleaseRadar a owl:Ontology ; rdfs:label "AWS release radar" .
+
+rr:Offering a owl:Class ; rdfs:label "Service or feature" .
+rr:Service a owl:Class ; rdfs:subClassOf rr:Offering .
+rr:Feature a owl:Class ; rdfs:subClassOf rr:Offering .
+rr:Region a owl:Class .
+rr:Source a owl:Class ; rdfs:comment "A particular observed version of a source, not just its URL." .
+rr:Statement a owl:Class ; rdfs:comment "An observation with a source. A changed observation is a separate statement." .
+rr:Announcement a owl:Class ; rdfs:subClassOf rr:Statement .
+rr:AvailabilityStatement a owl:Class ; rdfs:subClassOf rr:Statement ;
+    rdfs:comment "Positive evidence at a specified scope. A missing catalog entry does not assert unavailability." .
+rr:ReleaseStatusStatement a owl:Class ; rdfs:subClassOf rr:Statement .
+rr:ReleaseStatus a owl:Class .
+rr:Preview a owl:NamedIndividual, rr:ReleaseStatus .
+rr:GA a owl:NamedIndividual, rr:ReleaseStatus .
+rr:PricingDimension a owl:Class ; rdfs:comment "A rate dimension identified by offer, SKU, rate code and tier." .
+rr:PriceStatement a owl:Class ; rdfs:subClassOf rr:Statement .
+rr:PerformanceClaim a owl:Class ; rdfs:subClassOf rr:Statement .
+rr:IndependentMeasurement a owl:Class ; rdfs:subClassOf rr:Statement ;
+    rdfs:comment "An independently measured result; a vendor claim alone is not a measurement." .
+
+rr:announces a owl:ObjectProperty ; rdfs:domain rr:Announcement ; rdfs:range rr:Offering .
+rr:aboutOffering a owl:ObjectProperty ; rdfs:domain rr:Statement ; rdfs:range rr:Offering .
+rr:availableIn a owl:ObjectProperty ; rdfs:domain rr:AvailabilityStatement ; rdfs:range rr:Region .
+rr:hasReleaseStatus a owl:ObjectProperty ; rdfs:domain rr:ReleaseStatusStatement ; rdfs:range rr:ReleaseStatus .
+rr:pricedBy a owl:ObjectProperty ; rdfs:domain rr:PriceStatement ; rdfs:range rr:PricingDimension .
+rr:priceRegion a owl:ObjectProperty ; rdfs:domain rr:PriceStatement ; rdfs:range rr:Region .
+rr:supportedBy a owl:ObjectProperty ; rdfs:domain rr:Statement ; rdfs:range rr:Source .
+rr:contradicts a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:domain rr:Statement ; rdfs:range rr:Statement .
+rr:dependsOn a owl:ObjectProperty ; rdfs:domain rr:Offering ; rdfs:range rr:Offering .
+rr:partOf a owl:ObjectProperty ; rdfs:domain rr:Feature ; rdfs:range rr:Offering .
+
+rr:sourceUrl a owl:DatatypeProperty ; rdfs:domain rr:Source ; rdfs:range xsd:anyURI .
+rr:sourceType a owl:DatatypeProperty ; rdfs:domain rr:Source ; rdfs:range xsd:string .
+rr:publishedAt a owl:DatatypeProperty ; rdfs:domain rr:Source ; rdfs:range xsd:dateTime .
+rr:retrievedAt a owl:DatatypeProperty ; rdfs:domain rr:Source ; rdfs:range xsd:dateTime .
+rr:sourceVersion a owl:DatatypeProperty ; rdfs:domain rr:Source ; rdfs:range xsd:string .
+rr:contentSha256 a owl:DatatypeProperty ; rdfs:domain rr:Source ; rdfs:range xsd:string .
+rr:statementId a owl:DatatypeProperty ; rdfs:domain rr:Statement ; rdfs:range xsd:string .
+rr:regionCode a owl:DatatypeProperty ; rdfs:domain rr:Region ; rdfs:range xsd:string .
+rr:availabilityKind a owl:DatatypeProperty ; rdfs:domain rr:AvailabilityStatement ; rdfs:range xsd:string .
+rr:offerCode a owl:DatatypeProperty ; rdfs:domain rr:PricingDimension ; rdfs:range xsd:string .
+rr:sku a owl:DatatypeProperty ; rdfs:domain rr:PricingDimension ; rdfs:range xsd:string .
+rr:rateCode a owl:DatatypeProperty ; rdfs:domain rr:PricingDimension ; rdfs:range xsd:string .
+rr:startingRange a owl:DatatypeProperty ; rdfs:domain rr:PricingDimension ; rdfs:range xsd:string .
+rr:endingRange a owl:DatatypeProperty ; rdfs:domain rr:PricingDimension ; rdfs:range xsd:string .
+rr:unit a owl:DatatypeProperty ; rdfs:domain rr:PricingDimension ; rdfs:range xsd:string .
+rr:usd a owl:DatatypeProperty ; rdfs:domain rr:PriceStatement ; rdfs:range xsd:decimal .
+rr:effectiveAt a owl:DatatypeProperty ; rdfs:domain rr:PriceStatement ; rdfs:range xsd:dateTime .
