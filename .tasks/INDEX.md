@@ -38,7 +38,7 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 | F1 | Source registry and corpus scoping | F0 | done | Codespace, 2026-12-01 |
 | F2 | Document ingestion pipeline (to S3) | F0, F1 | done | OpenCode (local), 2026-12-02 |
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | done | OpenCode (local), 2026-12-02 |
-| F4 | Ontology | F0 (can start now) | in-progress | OpenCode (local), 2026-12-03 |
+| F4 | Ontology | F0 (can start now) | done | OpenCode (local), 2026-12-03 |
 | F5 | Knowledge layer: Managed KB and AWS Context | F2, F3, F4 | todo | |
 | F6 | Service layer: curated MCP server | F0 (mock engine); F5 for real | todo | |
 | F7 | Public hosting: AgentCore Gateway, WAF, budget | F6 | todo | |
@@ -128,8 +128,8 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
   - AvailabilityStatement, PriceStatement, PerformanceClaim, IndependentMeasurement
 - [x] Relationships: `announces`, `availableIn`, `pricedBy`, `supportedBy` (Source), `contradicts`, `dependsOn`, `partOf`.
 - [x] Stay within KB-extraction limits (≤128 classes, ≤49 properties per class). Validate the Turtle in CI.
-- [ ] Experiment: run ontology **induction** over about 10 corpus documents with the seed, and compare the proposed draft to the seed.
-- [ ] Publish (published means immutable). Iterate while it's a draft.
+- [x] Experiment: run ontology **induction** over about 10 corpus documents with the seed, and compare the proposed draft to the seed.
+- [x] Publish (published means immutable). Iterate while it's a draft.
 
 **Done when:** the ontology is published in the dev account, its TTL is in git, and the design rationale is in the F4 notes file.
 
