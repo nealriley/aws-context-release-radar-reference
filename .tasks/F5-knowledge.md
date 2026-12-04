@@ -63,3 +63,6 @@ The replacement's initial sync indexed 121 new documents with zero failures or s
 `delete --confirm-id <verified-graph-id>` removes only that graph and waits for its disappearance. It preserves the KB, documents, tables, connections, policies, and original graph. **A real delete/recreate was not performed in this rehearsal.** After an approved rebuild, run a KB sync after binding, verify the exact indexed inventory, and rerun the citation smoke before switching callers to the new graph ID.
 
 The `AWS/Context` CloudWatch namespace listed no metrics in the deployment region on this check. Per-operation billed agent units are still unverified; timing and example pricing are not measurements of consumption.
+### Live recovery (2026-12-04)
+
+Deleted only the dedicated project graph after confirming its exact ID, then recreated it with a different ID over the existing isolated KB and facts connection. After resync (121 document pairs, zero failures), source and ontology checks passed, search returned ten hits, one-hop traversal returned two items, and all four expected announcement citations resolved with provenance. Original shared resources remained intact.

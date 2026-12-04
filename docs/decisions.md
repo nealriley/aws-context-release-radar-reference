@@ -71,3 +71,7 @@ Python** for infrastructure, so it's one language for contributors.
 The Managed Knowledge Base connector will index `current/`. Keep each distinct normalized Markdown document and its first observed provenance in `versions/<source-id>/<sha256>.md` and its sidecar. S3 keeps the explicit history while the bucket lifecycle expires redundant noncurrent versions under `current/` after 90 days. Retain the bucket on stack deletion.
 
 Publish a complete archival pair before updating the current pair. Use a single writer and run Bedrock sync only after successful ingestion because the two S3 objects publish separately. A rerun repairs an interrupted publication. [Managed Knowledge Base S3 connector](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-s3.html)
+## D10. Serve a curated snapshot for the first public demonstration
+**Status:** Accepted for the initial web POC.
+
+CloudFront serves the explorer from a private S3 origin. AgentCore Gateway exposes one read-only Lambda tool over the same snapshot. Public requests require no credentials, cannot submit SQL or prompts, and cause no Context agent-unit or KB retrieval charges. A regional WAF rate rule limits gateway calls by IP and Lambda concurrency is capped. CloudFront, Gateway, WAF and Lambda still have normal infrastructure charges. Site Terms review for this surface follows D4: publish structured observations, citations and hashes only; no fetched AWS excerpts or generated corpus summaries.
