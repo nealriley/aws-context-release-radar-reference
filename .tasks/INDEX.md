@@ -40,8 +40,8 @@ Status values: `todo` · `in-progress` · `blocked` · `done`
 | F3 | Structured facts: pricing, regions, status (to S3 Tables) | F0, F1 | done | OpenCode (local), 2026-12-02 |
 | F4 | Ontology | F0 (can start now) | done | OpenCode (local), 2026-12-03 |
 | F5 | Knowledge layer: Managed KB and AWS Context | F2, F3, F4 | in-progress | OpenCode (local), 2026-12-03 |
-| F6 | Service layer: curated MCP server | F0 (mock engine); F5 for real | todo | |
-| F7 | Public hosting: AgentCore Gateway, WAF, budget | F6 | todo | |
+| F6 | Service layer: curated MCP server | F0 (mock engine); F5 for real | in-progress | OpenCode (local), 2026-12-04 |
+| F7 | Public hosting: AgentCore Gateway, WAF, budget | F6 | in-progress | OpenCode (local), 2026-12-04 |
 | F8 | Evaluation and unit economics | F1 (questions); F5–F6 (runs) | todo | |
 | F9 | Documentation and publishing | all | todo | |
 
