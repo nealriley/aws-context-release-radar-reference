@@ -1,13 +1,20 @@
 """Verify browser assets and anonymous MCP discovery/search at a deployed HTTPS site."""
 
 import argparse
+import csv
 import json
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site")
+    parser.add_argument(
+        "--all-pages",
+        action="store_true",
+        help="Verify each announcement over MCP against the published catalog",
+    )
     args = parser.parse_args()
     site = args.site.rstrip("/")
     if not site.startswith("https://"):
@@ -17,6 +24,19 @@ def main():
             raise RuntimeError("Missing Release Radar page")
     with urlopen(site + "/announcements.json", timeout=30) as response:
         rows = json.load(response)
+    with Path("registry/release-window.csv").open(newline="") as stream:
+        official = {
+            r["announcement_url"].rstrip("/"): r["official_title"]
+            for r in csv.DictReader(stream)
+        }
+    if (
+        len(rows) != len(official)
+        or {r["citation"]["source_url"].rstrip("/"): r["title"] for r in rows}
+        != official
+    ):
+        raise RuntimeError(
+            "Website catalog differs from the official release-window inventory"
+        )
     with urlopen(site + "/connection.json", timeout=30) as response:
         endpoint = json.load(response)["url"]
     headers = {
@@ -118,8 +138,26 @@ def main():
         raise RuntimeError(
             "Gateway vocabulary result does not match the published guide and landing evidence"
         )
+    if args.all_pages:
+        for offset in range(0, len(rows), 10):
+            result = rpc(
+                5 + offset,
+                "tools/call",
+                {
+                    "name": "radar___search_announcements",
+                    "arguments": {"query": "", "offset": offset},
+                },
+            )
+            batch = json.loads(result["content"][0]["text"])
+            following = offset + 10 if offset + 10 < len(rows) else None
+            if (
+                batch["results"] != rows[offset : offset + 10]
+                or batch["matched"] != len(rows)
+                or batch["next_offset"] != following
+            ):
+                raise RuntimeError(f"Catalog pagination mismatch at offset {offset}")
     print(
-        f"{len(rows)} curated announcements; {page['source_count']} vocabulary sources; both anonymous tools verified"
+        f"{len(rows)} official announcements; {page['source_count']} vocabulary sources; both anonymous tools verified"
     )
 
 

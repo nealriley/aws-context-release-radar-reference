@@ -86,14 +86,18 @@ def add_public_poc(stack, asset):
                         "inlinePayload": [
                             {
                                 "name": "search_announcements",
-                                "description": "Search release announcements by service, status or region. Returns up to ten cited matches.",
+                                "description": "Search all official AWS What's New announcements in the Nov 17–Dec 4 2026 UTC inventory. Empty query lists all. Pass next_offset as offset to continue. Curated facts are distinguished from directory-only entries.",
                                 "inputSchema": {
                                     "type": "object",
                                     "properties": {
                                         "query": {
                                             "type": "string",
                                             "description": "Search words, e.g. Athena preview",
-                                        }
+                                        },
+                                        "offset": {
+                                            "type": "integer",
+                                            "description": "Nonnegative result offset; defaults to zero.",
+                                        },
                                     },
                                     "required": ["query"],
                                 },

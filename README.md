@@ -1,6 +1,6 @@
 # Managed Context — AWS reference architecture
 
-> **POC:** a browser-based release explorer and a credential-free MCP search tool share a curated announcement snapshot. The private AWS Context graph is used for citation verification.
+> **POC:** a browser-based release explorer and a credential-free MCP search tool share the official English AWS What’s New release-window inventory. The private AWS Context graph is used for citation verification.
 
 A reference architecture for **managed context infrastructure**: a continuously maintained, source-grounded,
 permission-aware knowledge layer that any MCP-compatible agent can consume, whichever agent harness it runs in.
@@ -30,7 +30,7 @@ uv run --locked python scripts/build_public_snapshot.py --verification build/ver
 npx --no-install cdk deploy PublicRadar -c publicAsset=build/public-poc
 ```
 
-The build reads the registered announcements and their matching S3 sidecars. Only the curated fields and official source links go into the public assets. Run `uv run --locked python scripts/verify_public_poc.py "$WEBSITE_URL"` to check the deployed page, MCP discovery and a cited search without AWS credentials.
+The catalog covers all 421 directory entries observed for November 17–December 4, 2026 UTC. The build preserves official headlines and publication dates; 60 entries also have curated facts backed by S3 sidecars. An empty `query` to `radar___search_announcements` lists the catalog in pages of ten; pass `next_offset` as `offset` to continue. Inclusion in the date window does not establish re:Invent affiliation. Only the curated fields and official source links go into the public assets. Run `uv run --locked python scripts/verify_public_poc.py "$WEBSITE_URL"` to check the deployed page, MCP discovery and a cited search without AWS credentials.
 
 For the broader release window, open the [source vocabulary explorer](https://d354agpjg3pb79.cloudfront.net/vocabulary.html) or call `radar___search_vocabulary` on the same MCP endpoint with `{"topic":"Aurora PostgreSQL S3 Tables"}`. It returns a citing record, related pages, source roles and landing checks. Pass `next_offset` as `offset` with the same topic for the next match. These discovery records are distinct from curated releases. The [same index](registry/README.md#explore-one-layer-of-referenced-vocabulary) also works offline.
 
@@ -41,7 +41,7 @@ For the broader release window, open the [source vocabulary explorer](https://d3
 | Documents | The ingestion pipeline writes normalized Markdown and provenance sidecars to S3. The dedicated Bedrock Managed KB indexes the 121 registered documents. |
 | Structured facts | Six Iceberg tables hold services, announcements, sources, availability, release status and prices. Athena and the private application role can query them. Price coverage is sampled, not a complete inventory of SKUs. |
 | Private graph | AWS Context maps the dedicated KB and the project’s Glue catalog. A bounded smoke test checks the source inventory and resolves graph citations against the registered documents. |
-| Public snapshot | The build joins 60 curated announcement records to their matching sidecars. Successful graph checks can mark individual citations as verified. Publishing is explicit; a private ingestion run does not update the public site. |
+| Public snapshot | The build joins the complete directory inventory to source provenance and overlays curated records where available. Successful graph checks can mark individual citations as verified. Publishing is explicit; a private ingestion run does not update the public site. |
 | Public access | CloudFront serves the browser explorer. AgentCore Gateway offers `search_announcements` and `search_vocabulary` from a single read-only Lambda over the same published data. The gateway has an IP rate rule; the public function has no graph or KB read permissions. |
 
 Design decisions are in [docs/decisions.md](docs/decisions.md). Research and citations are in [docs/research/](docs/research/).
