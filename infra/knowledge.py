@@ -67,7 +67,7 @@ def add_document_knowledge_base(stack, bucket):
     CfnOutput(stack, "KnowledgeBaseId", value=kb.attr_knowledge_base_id)
     CfnOutput(stack, "DocumentDataSourceId", value=source.attr_data_source_id)
     catalog_root = stack.format_arn(service="glue", resource="catalog")
-    facts_catalog = f"{catalog_root}/managed-context-facts"
+    facts_catalog = f"{catalog_root}/s3tablescatalog/managed-context-facts"
     for name, principal, source_arn, send_action, send_resources in (
         (
             "DocumentConnection",
