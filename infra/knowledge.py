@@ -66,3 +66,51 @@ def add_document_knowledge_base(stack, bucket):
     )
     CfnOutput(stack, "KnowledgeBaseId", value=kb.attr_knowledge_base_id)
     CfnOutput(stack, "DocumentDataSourceId", value=source.attr_data_source_id)
+    catalog_root = stack.format_arn(service="glue", resource="catalog")
+    facts_catalog = f"{catalog_root}/managed-context-facts"
+    for name, principal, source_arn, send_action, send_resources in (
+        (
+            "DocumentConnection",
+            "bedrock",
+            kb.attr_knowledge_base_arn,
+            "bedrock:SendKnowledgeBaseEntities",
+            [kb.attr_knowledge_base_arn],
+        ),
+        (
+            "FactConnection",
+            "glue",
+            facts_catalog,
+            "glue:SendMetadata",
+            [catalog_root, facts_catalog],
+        ),
+    ):
+        ingestion_role = iam.Role(
+            stack,
+            f"{name}Ingestion",
+            assumed_by=iam.ServicePrincipal(
+                f"{principal}.amazonaws.com"
+            ).with_conditions(
+                {
+                    "StringEquals": {"aws:SourceAccount": stack.account},
+                    "ArnEquals": {"aws:SourceArn": source_arn},
+                }
+            ),
+            inline_policies={
+                "Ingest": iam.PolicyDocument(
+                    statements=[
+                        iam.PolicyStatement(
+                            actions=["context:IngestAgentContext"],
+                            resources=["*"],
+                            conditions={
+                                "ArnEquals": {"context:SourceArn": source_arn},
+                                "StringEquals": {"aws:ResourceAccount": stack.account},
+                            },
+                        ),
+                        iam.PolicyStatement(
+                            actions=[send_action], resources=send_resources
+                        ),
+                    ]
+                )
+            },
+        )
+        CfnOutput(stack, f"{name}RoleArn", value=ingestion_role.role_arn)
