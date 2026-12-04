@@ -16,23 +16,34 @@ def add_public_poc(stack, asset):
     # CDK uploads entire directories. Reject stale or unexpected build output
     # rather than publishing it (or silently deleting someone's local files).
     for folder, expected in (
-        ("site", {"index.html", "announcements.json"}),
-        ("tool", {"handler.py", "announcements.json"}),
+        (
+            "site",
+            {"index.html", "vocabulary.html", "announcements.json", "vocabulary.json"},
+        ),
+        ("tool", {"handler.py", "engine", "announcements.json", "vocabulary.json"}),
+        ("tool/engine", {"vocabulary.py"}),
     ):
         directory = root / folder
         entries = list(directory.iterdir())
         if (
             directory.is_symlink()
             or {p.name for p in entries} != expected
-            or any(p.is_symlink() or not p.is_file() for p in entries)
+            or any(
+                p.is_symlink()
+                or not (p.is_dir() if p == root / "tool/engine" else p.is_file())
+                for p in entries
+            )
         ):
             raise ValueError(
                 f"{directory} must contain only {sorted(expected)} as regular files"
             )
-    if (root / "site/announcements.json").read_bytes() != (
-        root / "tool/announcements.json"
-    ).read_bytes():
-        raise ValueError("Browser and MCP snapshots differ; rebuild before publishing")
+    for filename in ("announcements.json", "vocabulary.json"):
+        if (root / "site" / filename).read_bytes() != (
+            root / "tool" / filename
+        ).read_bytes():
+            raise ValueError(
+                "Browser and MCP snapshots differ; rebuild before publishing"
+            )
     target = lambda_.Function(
         stack,
         "Search",
@@ -86,7 +97,25 @@ def add_public_poc(stack, asset):
                                     },
                                     "required": ["query"],
                                 },
-                            }
+                            },
+                            {
+                                "name": "search_vocabulary",
+                                "description": "Search source vocabulary, cited guides, feature and service pages, and landing checks. Returns one citing record; pass next_offset to continue. Mentions are discovery leads.",
+                                "inputSchema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "topic": {
+                                            "type": "string",
+                                            "description": "Search words, e.g. Aurora PostgreSQL S3 Tables",
+                                        },
+                                        "offset": {
+                                            "type": "integer",
+                                            "description": "Nonnegative result offset (default zero)",
+                                        },
+                                    },
+                                    "required": ["topic"],
+                                },
+                            },
                         ]
                     },
                 }

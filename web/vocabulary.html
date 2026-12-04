@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source vocabulary · AWS Release Radar</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#172c37;background:#f4f7f5;margin:0}main{max-width:60rem;margin:auto;padding:2rem}a{color:#086c65;overflow-wrap:anywhere}input,button{font:inherit;padding:.5rem}input{width:min(90%,30rem)}article{background:white;padding:1rem;margin:1rem 0;border:1px solid #cad8d2;border-radius:.5rem}summary{cursor:pointer}small,code{overflow-wrap:anywhere}
+</style></head><body><main>
+<a href="./">← Curated announcements</a><h1>Source vocabulary</h1>
+<p>Explore the broader release window. Direct references come from the citing document. A prose mention helps find related pages; it does not establish ownership, dependency, or re:Invent membership.</p>
+<label>Search vocabulary<br><input id="query" type="search" maxlength="160" placeholder="Aurora PostgreSQL S3 Tables"></label>
+<p role="status" id="status">Loading vocabulary…</p><section id="results"></section><button id="more" hidden>Show more</button>
+<script>
+const get=id=>document.getElementById(id);
+const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+const link=(url,text)=>{const n=el('a',text);if(url.startsWith('https://'))n.href=url;return n};
+let data, limit=10;
+function render(){
+ if(!data)return;
+ const words=get('query').value.toLowerCase().match(/[\p{L}\p{N}_]+/gu)||[];
+ const matches=text=>words.every(w=>text.toLowerCase().includes(w));
+ const found=data.sources.map(row=>{
+   const direct=matches([row.source_url,...row.topics,...Object.keys(row.mentions)].join(' '));
+   const refs=row.references.filter(r=>matches([r.url,...r.terms].join(' ')));
+   return {row,direct,refs};
+ }).filter(x=>x.direct||x.refs.length).sort((a,b)=>Number(b.direct)-Number(a.direct));
+ get('status').textContent=`${found.length} of ${data.sources.length} sources · ${Object.keys(data.landings).length} landing pages checked`;
+ get('results').replaceChildren();get('more').hidden=found.length<=limit;
+ for(const {row,refs} of found.slice(0,limit)){
+   const card=el('article',''),title=el('h2','');
+   title.append(link(row.source_url,new URL(row.source_url).pathname.split('/').filter(Boolean).pop().replaceAll('-',' ')));
+   card.append(title,el('small',`${row.source_type} · ${row.topics.join(', ')}`));
+   function group(label,entries){
+     if(!entries.length)return;
+     const details=el('details',''),list=el('ul',''); details.append(el('summary',`${label} (${entries.length})`),list);
+     for(const [term,url] of entries){const li=el('li','');li.append(url?link(url,term):el('span',term));
+       const check=url&&data.landings[url.split('#')[0]];
+       if(check)li.append(` · ${check.status.replaceAll('_',' ')} (${check.observed_on})`);
+       list.append(li)}
+     card.append(details);
+   }
+   group('Direct references',(refs.length?refs:row.references).map(r=>[`${r.role.replaceAll('_',' ')}: ${r.terms.join(' / ')||r.url}`,r.url]));
+   group('Service documentation hubs',Object.entries(row.service_hubs).flatMap(([t,urls])=>urls.map(u=>[`${t}: ${u}`,u])));
+   group('Prose mentions',Object.entries(row.mentions).flatMap(([t,urls])=>urls.length?urls.map(u=>[`${t}: ${u}`,u]):[[t,null]]));
+   const stamp=v=>typeof v==='number'?new Date(v*1000).toISOString():v||'unknown';
+   const provenance=el('details','');provenance.append(el('summary','Source provenance'),el('p',`Published: ${stamp(row.published_at)} · Retrieved: ${stamp(row.retrieved_at)} · Version: ${row.source_version}`),el('code',row.content_digest));
+   card.append(provenance);get('results').append(card);
+ }
+}
+get('query').oninput=()=>{limit=10;render()};get('more').onclick=()=>{limit+=10;render()};
+fetch('vocabulary.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(result=>{data=result;render()}).catch(()=>get('status').textContent='Vocabulary could not be loaded. Please refresh.');
+</script></main></body></html>

@@ -31,6 +31,11 @@ jobs:
         run: |
           assets=$(mktemp -d)
           mkdir "$assets/site" "$assets/tool"
+          mkdir "$assets/tool/engine"
+          cp src/engine/vocabulary.py "$assets/tool/engine/"
+          cp web/vocabulary.html "$assets/site/"
+          echo '{"sources":[],"landings":{}}' > "$assets/site/vocabulary.json"
+          cp "$assets/site/vocabulary.json" "$assets/tool/"
           cp web/index.html "$assets/site/"
           cp src/mcp_server/public_search.py "$assets/tool/handler.py"
           echo '[]' > "$assets/site/announcements.json"
