@@ -106,32 +106,39 @@ def reference(base, href):
 
 def lookup(topic, limit=10, registry=Path("registry")):
     """Return citing records with matching references and observed landing status."""
-    terms = re.findall(r"\w+", topic.casefold())
-    if not terms or limit < 1:
-        raise ValueError("provide search words and a positive limit")
-    hits = []
     with (registry / "vocabulary.jsonl").open() as stream:
-        for line in stream:
-            row = json.loads(line)
-            context = [row["source_url"], *row["topics"], *row["mentions"]]
-            refs = []
-            for ref in row["references"]:
-                text = " ".join([ref["url"], *ref["terms"]]).casefold()
-                if all(t in text for t in terms):
-                    refs.append(ref)
-            source_match = all(t in " ".join(context).casefold() for t in terms)
-            if source_match or refs:
-                hits.append(
-                    (
-                        not source_match,
-                        row["source_url"],
-                        {**row, "references": refs or row["references"]},
-                    )
-                )
+        rows = [json.loads(line) for line in stream]
     with (registry / "vocabulary-landings.csv").open(newline="") as stream:
         landings = {r["linked_page"]: r for r in csv.DictReader(stream)}
+    results, _ = search_records(topic, rows, landings, limit)
+    return results
+
+
+def search_records(topic, rows, landings, limit, offset=0):
+    terms = re.findall(r"\w+", topic.casefold())
+    if not terms or limit < 1 or offset < 0:
+        raise ValueError(
+            "provide search words, a positive limit and a nonnegative offset"
+        )
+    hits = []
+    for row in rows:
+        context = [row["source_url"], *row["topics"], *row["mentions"]]
+        refs = []
+        for ref in row["references"]:
+            text = " ".join([ref["url"], *ref["terms"]]).casefold()
+            if all(t in text for t in terms):
+                refs.append(ref)
+        source_match = all(t in " ".join(context).casefold() for t in terms)
+        if source_match or refs:
+            hits.append(
+                (
+                    not source_match,
+                    row["source_url"],
+                    {**row, "references": refs or row["references"]},
+                )
+            )
     results = []
-    for _, _, row in sorted(hits, key=lambda hit: hit[:2])[:limit]:
+    for _, _, row in sorted(hits, key=lambda hit: hit[:2])[offset : offset + limit]:
         urls = {r["url"] for r in row["references"]}
         for pages in [*row["mentions"].values(), *row["service_hubs"].values()]:
             urls.update(pages)
@@ -142,7 +149,7 @@ def lookup(topic, limit=10, registry=Path("registry")):
                 "landing_checks": [landings[k] for k in sorted(keys & landings.keys())],
             }
         )
-    return results
+    return results, len(hits)
 
 
 def main():

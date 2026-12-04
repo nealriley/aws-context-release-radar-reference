@@ -32,7 +32,7 @@ npx --no-install cdk deploy PublicRadar -c publicAsset=build/public-poc
 
 The build reads the registered announcements and their matching S3 sidecars. Only the curated fields and official source links go into the public assets. Run `uv run --locked python scripts/verify_public_poc.py "$WEBSITE_URL"` to check the deployed page, MCP discovery and a cited search without AWS credentials.
 
-For a broader, offline view across the release window, run `uv run --locked python -m engine.vocabulary "Aurora PostgreSQL S3 Tables" --limit 3`. The [vocabulary index](registry/README.md#explore-one-layer-of-referenced-vocabulary) returns the citing announcement or guide, related service and feature pages, and their source roles. Its discovery records are separate from the public explorer’s curated releases.
+For the broader release window, open the [source vocabulary explorer](https://d354agpjg3pb79.cloudfront.net/vocabulary.html) or call `radar___search_vocabulary` on the same MCP endpoint with `{"topic":"Aurora PostgreSQL S3 Tables"}`. It returns a citing record, related pages, source roles and landing checks. Pass `next_offset` as `offset` with the same topic for the next match. These discovery records are distinct from curated releases. The [same index](registry/README.md#explore-one-layer-of-referenced-vocabulary) also works offline.
 
 ## How the deployed POC works
 
@@ -42,7 +42,7 @@ For a broader, offline view across the release window, run `uv run --locked pyth
 | Structured facts | Six Iceberg tables hold services, announcements, sources, availability, release status and prices. Athena and the private application role can query them. Price coverage is sampled, not a complete inventory of SKUs. |
 | Private graph | AWS Context maps the dedicated KB and the project’s Glue catalog. A bounded smoke test checks the source inventory and resolves graph citations against the registered documents. |
 | Public snapshot | The build joins 60 curated announcement records to their matching sidecars. Successful graph checks can mark individual citations as verified. Publishing is explicit; a private ingestion run does not update the public site. |
-| Public access | CloudFront serves the browser explorer. AgentCore Gateway exposes one read-only Lambda tool, `search_announcements`, over the same snapshot. The gateway has an IP rate rule; the public function has no graph or KB read permissions. |
+| Public access | CloudFront serves the browser explorer. AgentCore Gateway offers `search_announcements` and `search_vocabulary` from a single read-only Lambda over the same published data. The gateway has an IP rate rule; the public function has no graph or KB read permissions. |
 
 Design decisions are in [docs/decisions.md](docs/decisions.md). Research and citations are in [docs/research/](docs/research/).
 

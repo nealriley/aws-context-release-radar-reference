@@ -1,6 +1,7 @@
 """Build the public POC assets from registered facts and matching provenance only."""
 
 import argparse
+import csv
 import json
 import shutil
 from pathlib import Path
@@ -53,9 +54,22 @@ def main():
         )
     root = Path("build/public-poc")
     snapshot = json.dumps(rows, separators=(",", ":"))
+    sources = [
+        json.loads(line)
+        for line in Path("registry/vocabulary.jsonl").read_text().splitlines()
+    ]
+    with Path("registry/vocabulary-landings.csv").open(newline="") as stream:
+        checks = {row["linked_page"]: row for row in csv.DictReader(stream)}
+    vocabulary = json.dumps(
+        {"sources": sources, "landings": checks}, separators=(",", ":")
+    )
     for name in ("site", "tool"):
         (root / name).mkdir(parents=True, exist_ok=True)
         (root / name / "announcements.json").write_text(snapshot)
+        (root / name / "vocabulary.json").write_text(vocabulary)
+    (root / "tool/engine").mkdir(exist_ok=True)
+    shutil.copyfile("src/engine/vocabulary.py", root / "tool/engine/vocabulary.py")
+    shutil.copyfile("web/vocabulary.html", root / "site/vocabulary.html")
     shutil.copyfile("src/mcp_server/public_search.py", root / "tool/handler.py")
     shutil.copyfile("web/index.html", root / "site/index.html")
     print(f"Built {len(rows)} cited announcements")

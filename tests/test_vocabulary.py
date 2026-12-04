@@ -2,7 +2,26 @@ import csv
 import json
 from pathlib import Path
 
-from engine.vocabulary import lookup, reference
+from engine.vocabulary import lookup, reference, search_records
+
+
+def test_paged_vocabulary_search_reaches_every_matching_source():
+    rows = [
+        {
+            "source_url": url,
+            "topics": ["aurora"],
+            "mentions": {},
+            "service_hubs": {},
+            "references": [],
+        }
+        for url in ("https://example.org/b", "https://example.org/a")
+    ]
+    first, total = search_records("aurora", rows, {}, 1)
+    second, _ = search_records("aurora", rows, {}, 1, 1)
+    assert total == 2
+    assert first[0]["source_url"].endswith("/a")
+    assert second[0]["source_url"].endswith("/b")
+    assert search_records("aurora", rows, {}, 1, 2) == ([], 2)
 
 
 def test_route_by_document_type_and_preserve_locator():

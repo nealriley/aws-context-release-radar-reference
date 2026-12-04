@@ -61,10 +61,15 @@ def main():
     headers["MCP-Protocol-Version"] = init["protocolVersion"]
     tools = rpc(2, "tools/list", {})["tools"]
     names = [t["name"] for t in tools]
-    if names != ["radar___search_announcements"]:
+    if sorted(names) != ["radar___search_announcements", "radar___search_vocabulary"]:
         raise RuntimeError("Gateway tool inventory does not match the public contract")
     result = rpc(
-        3, "tools/call", {"name": names[0], "arguments": {"query": "athena preview"}}
+        3,
+        "tools/call",
+        {
+            "name": "radar___search_announcements",
+            "arguments": {"query": "athena preview"},
+        },
     )
     if result.get("isError"):
         raise RuntimeError("Search tool failed")
@@ -80,8 +85,41 @@ def main():
         row not in rows for row in data["results"]
     ):
         raise RuntimeError("MCP results do not match the published browser snapshot")
+    with urlopen(site + "/vocabulary.json", timeout=30) as response:
+        vocabulary = json.load(response)
+    result = rpc(
+        4,
+        "tools/call",
+        {
+            "name": "radar___search_vocabulary",
+            "arguments": {"topic": "Aurora PostgreSQL S3 Tables"},
+        },
+    )
+    if result.get("isError"):
+        raise RuntimeError("Vocabulary search failed")
+    page = json.loads(result["content"][0]["text"])
+    (record,) = page["results"]
+    expected_source = next(
+        row
+        for row in vocabulary["sources"]
+        if "/aurora-postgresql-s3-tables-preview/" in row["source_url"]
+    )
+    if (
+        page["source_count"] != len(vocabulary["sources"])
+        or record["content_digest"] != expected_source["content_digest"]
+        or record["source_url"] != expected_source["source_url"]
+        or not any("s3tables-integration" in ref["url"] for ref in record["references"])
+        or not any(
+            check
+            == vocabulary["landings"]["https://aws.amazon.com/s3/features/tables/"]
+            for check in record["landing_checks"]
+        )
+    ):
+        raise RuntimeError(
+            "Gateway vocabulary result does not match the published guide and landing evidence"
+        )
     print(
-        f"{len(rows)} announcements; {len(tools)} public tool; {len(data['results'])} matching cited results"
+        f"{len(rows)} curated announcements; {page['source_count']} vocabulary sources; both anonymous tools verified"
     )
 
 

@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from engine.vocabulary import search_records
+
 
 def search(rows, query):
     if not isinstance(query, str) or len(query) > 160:
@@ -21,5 +23,22 @@ def search(rows, query):
 
 
 def handler(event, context):
+    if "topic" in event:
+        topic = event["topic"]
+        offset = event.get("offset", 0)
+        if not isinstance(topic, str) or len(topic) > 160 or type(offset) is not int:
+            raise ValueError(
+                "Provide a topic up to 160 characters and an integer offset"
+            )
+        payload = json.loads(Path(__file__).with_name("vocabulary.json").read_text())
+        results, matched = search_records(
+            topic, payload["sources"], payload["landings"], 1, offset
+        )
+        return {
+            "source_count": len(payload["sources"]),
+            "matched": matched,
+            "results": results,
+            "next_offset": offset + 1 if offset + 1 < matched else None,
+        }
     rows = json.loads(Path(__file__).with_name("announcements.json").read_text())
     return search(rows, event.get("query", ""))
