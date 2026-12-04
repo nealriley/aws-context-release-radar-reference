@@ -3,7 +3,7 @@ from aws_cdk import aws_bedrock as bedrock
 from aws_cdk import aws_iam as iam
 
 
-def add_document_knowledge_base(stack, bucket):
+def add_document_knowledge_base(stack, bucket, kb_name="release-radar"):
     role = iam.Role(
         stack,
         "DocumentReader",
@@ -34,7 +34,7 @@ def add_document_knowledge_base(stack, bucket):
     kb = bedrock.CfnKnowledgeBase(
         stack,
         "ReleaseRadar",
-        name="release-radar",
+        name=kb_name,
         role_arn=role.role_arn,
         knowledge_base_configuration=bedrock.CfnKnowledgeBase.KnowledgeBaseConfigurationProperty(
             type="MANAGED",
@@ -46,7 +46,7 @@ def add_document_knowledge_base(stack, bucket):
     source = bedrock.CfnDataSource(
         stack,
         "CurrentDocuments",
-        name="release-radar-current",
+        name=f"{kb_name}-current",
         knowledge_base_id=kb.attr_knowledge_base_id,
         data_deletion_policy="DELETE",
         data_source_configuration=bedrock.CfnDataSource.DataSourceConfigurationProperty(
