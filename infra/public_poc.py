@@ -29,6 +29,10 @@ def add_public_poc(stack, asset):
             raise ValueError(
                 f"{directory} must contain only {sorted(expected)} as regular files"
             )
+    if (root / "site/announcements.json").read_bytes() != (
+        root / "tool/announcements.json"
+    ).read_bytes():
+        raise ValueError("Browser and MCP snapshots differ; rebuild before publishing")
     target = lambda_.Function(
         stack,
         "Search",

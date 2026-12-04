@@ -3,10 +3,31 @@
 import argparse
 import hashlib
 import json
+import math
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
 import boto3
+
+
+def citation_from_sidecar(sidecar):
+    """Extract mandatory public provenance; reject incomplete or mistyped metadata."""
+    attrs = sidecar["metadataAttributes"]
+    citation = {}
+    for field in ("source_url", "source_version", "content_sha256"):
+        value = attrs[field]["value"]["stringValue"]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Invalid citation field: {field}")
+        citation[field] = value
+    if not re.fullmatch(r"[0-9a-f]{64}", citation["content_sha256"]):
+        raise ValueError("Invalid citation digest")
+    for field in ("published_at", "retrieved_at"):
+        value = attrs[field]["value"]["numberValue"]
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError(f"Invalid citation timestamp: {field}")
+        citation[field] = value
+    return citation
 
 
 def matches(source, sidecar):

@@ -9,6 +9,7 @@ from urllib.parse import unquote
 import boto3
 from botocore.config import Config
 
+from facts.announcements import citation_from_sidecar
 from ingest.sources import DOCUMENT_TYPES
 
 QUESTIONS = {
@@ -169,16 +170,7 @@ def main():
             with s3.get_object(Bucket=bucket, Key=key + ".metadata.json")[
                 "Body"
             ] as body:
-                attrs = json.load(body)["metadataAttributes"]
-            for field in (
-                "source_url",
-                "source_version",
-                "content_sha256",
-                "retrieved_at",
-                "published_at",
-            ):
-                value = attrs[field]["value"]
-                report[field] = value.get("stringValue", value.get("numberValue"))
+                report.update(citation_from_sidecar(json.load(body)))
             if report["source_url"] != registry["sources"][source_id]["url"]:
                 raise ValueError(f"{identifier}: citation URL does not match registry")
         else:

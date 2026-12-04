@@ -7,7 +7,7 @@ from pathlib import Path
 
 import boto3
 
-from facts.announcements import matching_sidecar
+from facts.announcements import citation_from_sidecar, matching_sidecar
 
 
 def main():
@@ -37,17 +37,7 @@ def main():
     for identifier, announcement in sorted(registry["announcements"].items()):
         key = announcement["announcement_source"]
         source = registry["sources"][key]
-        attributes = matching_sidecar(s3, bucket, key, source)["metadataAttributes"]
-        citation = {}
-        for field in (
-            "source_url",
-            "source_version",
-            "content_sha256",
-            "published_at",
-            "retrieved_at",
-        ):
-            value = attributes[field]["value"]
-            citation[field] = value.get("stringValue", value.get("numberValue"))
+        citation = citation_from_sidecar(matching_sidecar(s3, bucket, key, source))
         report = verified.get(identifier)
         rows.append(
             {
