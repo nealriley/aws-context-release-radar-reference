@@ -56,3 +56,10 @@ Deployed `CorpusKnowledge` separately from `Knowledge`. The new S3 connector acc
 
 `scripts/verify_context_retrieval.py` targets the replacement. Before any retrieval it verifies the graph's two source ARNs, the KB's single connector and the exact set and status of indexed documents. A document citation can be a direct S3 identifier or an encoded document node: the latter must resolve under the dedicated KB and connector before its S3 URI is compared with the registry allowlist.
 The replacement's initial sync indexed 121 new documents with zero failures or skips. The live smoke test verified both mappings, one connector and an exact 121-document inventory. Search returned ten hits and traversal one item. All four agentic questions cited their expected registered announcement; each citation resolved to the official URL, publication and retrieval timestamps, source version and normalized-content hash. This checks citation identity, not full answer accuracy or billed units.
+### Graph lifecycle rehearsal (2026-12-04)
+
+`uv run --locked python scripts/corpus_graph.py inspect` verifies project ownership, the dedicated KB connector, both active connections, and the ontology mappings. `create` reconciles the graph over those existing dependencies, with entity resolution enabled only after attaching the merge-review policy. Running both against the live replacement returned the same active graph. Neither operation starts a KB sync.
+
+`delete --confirm-id <verified-graph-id>` removes only that graph and waits for its disappearance. It preserves the KB, documents, tables, connections, policies, and original graph. **A real delete/recreate was not performed in this rehearsal.** After an approved rebuild, run a KB sync after binding, verify the exact indexed inventory, and rerun the citation smoke before switching callers to the new graph ID.
+
+The `AWS/Context` CloudWatch namespace listed no metrics in the deployment region on this check. Per-operation billed agent units are still unverified; timing and example pricing are not measurements of consumption.
