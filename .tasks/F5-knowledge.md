@@ -36,3 +36,9 @@ After approval, `uv run python scripts/configure_facts_catalog.py --regional-int
 
 An initial keyword search returned zero hits. Started a KB sync after binding the two sources. `ExecuteSql` passed request validation with `query.sql.tables=[{"glueTableArn": ...}]` (the pinned SDK does not accept the documentation's `tableArnList`), but Context denied the call before querying Glue. Caller-based Glue access does not support this IAM Identity Center session's legacy trusted identity propagation. No account sign-in setting was changed. The SQL and agentic retrieval acceptance checks remain open.
 The post-binding sync completed with 121 document/metadata pairs scanned, no changes and zero failures. A subsequent `SearchAgentContext` for `AWS Context` using `AUTO` returned three hits without an authorization challenge. This verifies graph search, not SQL or claim-level citation correctness.
+
+### Scoped SQL role experiment (2026-12-04)
+
+Deployed the `Facts` stack's `ContextQueryRoleArn` and created `release-radar-facts-reader` with that role in `accessConfig.iamRole.roleArn`. Glue table reads are limited to the six named project tables and their catalog ancestors; S3 Tables data reads use the six actual table ARNs. The role trusts the Context service in this account/region and supports `sts:SetContext`. `lakeformation:GetDataAccess` requires a wildcard resource.
+
+Replaced only the structured graph mapping, verified the `ACTIVE` context still references the document connection and the new facts connection, and removed the superseded connection after checking it was unmapped. Re-read the replacement's access configuration and confirmed it references the deployed role. A bounded price query **still** returned the legacy IAM Identity Center trusted-identity-propagation denial before reading Glue. This path is not verified for workforce SSO callers; changing the connection role is insufficient. No account-wide identity settings were changed.
