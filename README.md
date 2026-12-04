@@ -1,6 +1,6 @@
 # Managed Context — AWS reference architecture
 
-> **Status:** document ingestion is available for local validation. The knowledge layer and public MCP are planned.
+> **POC:** a browser-based release explorer and a credential-free MCP search tool share a curated announcement snapshot. The private AWS Context graph is used for citation verification.
 
 A reference architecture for **managed context infrastructure**: a continuously maintained, source-grounded,
 permission-aware knowledge layer that any MCP-compatible agent can consume, whichever agent harness it runs in.
@@ -16,6 +16,20 @@ It's built to answer questions like:
 - Which of these announcements are relevant to *my* AWS estate?
 
 The product is the maintained context, not the MCP endpoint. MCP is just the interface. See [docs/spec.md](docs/spec.md).
+
+### Open the public explorer
+
+Use the `WebsiteUrl` output of the `PublicRadar` stack. Search by service, release status or region; expand a card to inspect the original source and provenance. The **Graph citation verified** filter selects announcements whose source version and hash matched a successful private graph retrieval. Open **Connect an MCP client** for the public streamable HTTP endpoint. The public search reads the published snapshot rather than exposing a raw Context tool or generating an answer on every request.
+
+To publish from an existing deployment, run from the repository root:
+
+```sh
+uv run --locked python scripts/verify_context_retrieval.py > build/verified-questions.jsonl &&
+uv run --locked python scripts/build_public_snapshot.py --verification build/verified-questions.jsonl &&
+npx --no-install cdk deploy PublicRadar -c publicAsset=build/public-poc
+```
+
+The build reads the registered announcements and their matching S3 sidecars. Only the curated fields and official source links go into the public assets. Run `uv run --locked python scripts/verify_public_poc.py "$WEBSITE_URL"` to check the deployed page, MCP discovery and a cited search without AWS credentials.
 
 ## Architecture (proposed)
 

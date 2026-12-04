@@ -5,6 +5,7 @@ from aws_cdk import App, CfnOutput, Duration, Environment, Stack, Tags, aws_s3
 from budget import MonthlyBudget
 from fact_storage import add_fact_storage
 from knowledge import add_document_knowledge_base
+from public_poc import add_public_poc
 from scheduled_ingestion import add_ingestion_schedule
 
 
@@ -38,6 +39,9 @@ def main():
 
     if asset := app.node.try_get_context("ingestionAsset"):
         add_ingestion_schedule(Stack(app, "Ingestion", env=environment), bucket, asset)
+
+    if public_asset := app.node.try_get_context("publicAsset"):
+        add_public_poc(Stack(app, "PublicRadar", env=environment), public_asset)
 
     email = app.node.try_get_context("budgetEmail")
     amount = app.node.try_get_context("budgetUsd")

@@ -1,0 +1,76 @@
+"""Build the public POC assets from registered facts and matching provenance only."""
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+import boto3
+
+from facts.announcements import matching_sidecar
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--verification",
+        type=Path,
+        help="JSON Lines from a successful verify_context_retrieval.py run",
+    )
+    args = parser.parse_args()
+    verified = {}
+    if args.verification:
+        for line in args.verification.read_text().splitlines():
+            report = json.loads(line)
+            if report.get("expected_document_cited"):
+                verified[report["question"]] = report
+    registry = json.loads(Path("registry/corpus.json").read_text())
+    session = boto3.Session(region_name="us-east-1")
+    outputs = session.client("cloudformation").describe_stacks(StackName="Storage")[
+        "Stacks"
+    ][0]["Outputs"]
+    bucket = next(
+        o["OutputValue"] for o in outputs if o["OutputKey"] == "DocumentBucketName"
+    )
+    s3 = session.client("s3")
+    rows = []
+    for identifier, announcement in sorted(registry["announcements"].items()):
+        key = announcement["announcement_source"]
+        source = registry["sources"][key]
+        attributes = matching_sidecar(s3, bucket, key, source)["metadataAttributes"]
+        citation = {}
+        for field in (
+            "source_url",
+            "source_version",
+            "content_sha256",
+            "published_at",
+            "retrieved_at",
+        ):
+            value = attributes[field]["value"]
+            citation[field] = value.get("stringValue", value.get("numberValue"))
+        rows.append(
+            {
+                "id": identifier,
+                "services": announcement["services"],
+                "status": announcement["release_status"],
+                "regions": announcement["region_examples"],
+                "citation": citation,
+            }
+        )
+        report = verified.get(identifier)
+        rows[-1]["graph_citation_verified"] = bool(
+            report and all(report.get(k) == v for k, v in citation.items())
+        )
+    root = Path("build/public-poc")
+    for name in ("site", "tool"):
+        (root / name).mkdir(parents=True, exist_ok=True)
+        (root / name / "announcements.json").write_text(
+            json.dumps(rows, separators=(",", ":"))
+        )
+    shutil.copyfile("src/mcp_server/public_search.py", root / "tool/handler.py")
+    shutil.copyfile("web/index.html", root / "site/index.html")
+    print(f"Built {len(rows)} cited announcements")
+
+
+if __name__ == "__main__":
+    main()
