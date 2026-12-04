@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 
 import boto3
@@ -52,12 +53,71 @@ def main():
                 ),
             }
         )
-    root = Path("build/public-poc")
-    snapshot = json.dumps(rows, separators=(",", ":"))
     sources = [
         json.loads(line)
         for line in Path("registry/vocabulary.jsonl").read_text().splitlines()
     ]
+    curated = {row["id"]: row for row in rows}
+    directory = {
+        row["source_url"]: row
+        for row in sources
+        if row["source_type"] == "whats_new_post"
+    }
+    catalog = []
+    with Path("registry/release-window.csv").open(newline="") as stream:
+        for item in csv.DictReader(stream):
+            url = item["announcement_url"]
+            source = directory.pop(url)
+            if (
+                not item["official_title"]
+                or source["source_version"] != item["directory_updated_at"]
+                or source["published_at"] != item["published_at"]
+            ):
+                raise ValueError(
+                    f"Refresh the matching directory and vocabulary snapshots: {url}"
+                )
+            published = int(datetime.fromisoformat(item["published_at"]).timestamp())
+            if identifier := item["registry_id"]:
+                row = curated.pop(identifier)
+                if row["citation"]["source_url"].rstrip("/") != url.rstrip("/"):
+                    raise ValueError(f"Curated citation mismatch: {identifier}")
+            else:
+                row = {
+                    "id": url.rstrip("/").rsplit("/", 1)[1],
+                    "services": source["topics"],
+                    "status": "unclassified",
+                    "regions": [],
+                    "graph_citation_verified": False,
+                    "citation": {
+                        "source_url": url,
+                        "source_version": source["source_version"],
+                        "content_sha256": source["content_digest"].removeprefix(
+                            "sha256:"
+                        ),
+                        "published_at": published,
+                        "retrieved_at": int(
+                            datetime.fromisoformat(source["retrieved_at"])
+                            .replace(tzinfo=UTC)
+                            .timestamp()
+                        ),
+                    },
+                }
+            catalog.append(
+                {
+                    **row,
+                    "title": item["official_title"],
+                    "directory_published_at": item["published_at"],
+                    "disposition": item["disposition"],
+                    "hash_input": "registered_markdown_bytes"
+                    if identifier
+                    else source["hash_input"],
+                }
+            )
+    if directory or curated or len({r["id"] for r in catalog}) != len(catalog):
+        raise ValueError("Catalog is incomplete or announcement IDs collide")
+    catalog.sort(key=lambda row: row["directory_published_at"], reverse=True)
+    root = Path("build/public-poc")
+    snapshot = json.dumps(catalog, separators=(",", ":"))
     with Path("registry/vocabulary-landings.csv").open(newline="") as stream:
         checks = {row["linked_page"]: row for row in csv.DictReader(stream)}
     vocabulary = json.dumps(
@@ -72,7 +132,9 @@ def main():
     shutil.copyfile("web/vocabulary.html", root / "site/vocabulary.html")
     shutil.copyfile("src/mcp_server/public_search.py", root / "tool/handler.py")
     shutil.copyfile("web/index.html", root / "site/index.html")
-    print(f"Built {len(rows)} cited announcements")
+    print(
+        f"Built {len(catalog)} directory announcements including {len(rows)} curated records"
+    )
 
 
 if __name__ == "__main__":

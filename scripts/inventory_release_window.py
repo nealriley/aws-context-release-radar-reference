@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import urlopen
 
+from bs4 import BeautifulSoup
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -49,6 +51,12 @@ def main():
                 record["dateUpdated"],
                 identifier,
                 "registered" if identifier else "needs_event_review",
+                " ".join(
+                    BeautifulSoup(fields["headline"], "html.parser")
+                    .get_text(" ", strip=True)
+                    .replace("\u200b", "")
+                    .split()
+                ),
             )
             if key in rows and rows[key] != row:
                 raise ValueError(f"Conflicting directory entries: {anchor}")
@@ -68,6 +76,7 @@ def main():
             "directory_updated_at",
             "registry_id",
             "disposition",
+            "official_title",
         )
     )
     writer.writerows(sorted(rows.values(), key=lambda r: (r[1], r[0])))
