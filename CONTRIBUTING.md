@@ -92,6 +92,8 @@ Run one writer per bucket and start Bedrock sync after ingestion exits successfu
 
 The registry's directory and blog feeds support discovery. Their selected items, the briefing, linked Markdown docs, and in-window release notes become documents. Pricing and regional catalogs feed the structured-facts pipeline. Dates use Unix seconds. A source without a published date has no `published_at` attribute.
 
+Bedrock string-list metadata accepts [one to ten values per attribute](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_MetadataAttributeValue.html). In `current/`, service associations use `services`, then `services_2`, `services_3`, etc. for overflow; an empty list is omitted. Include overflow attributes when filtering on service membership. The immutable archival sidecar retains the full list.
+
 ### Scheduled document ingestion
 
 From the repository root, package the locked runtime dependencies and registry, then synthesize the optional `Ingestion` stack:

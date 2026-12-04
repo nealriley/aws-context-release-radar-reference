@@ -7,6 +7,7 @@ from hashlib import sha256
 from botocore.exceptions import ClientError
 
 SIDECAR_SUFFIX = ".metadata.json"
+MAX_LIST_ITEMS = 10
 
 
 def timestamp(value):
@@ -38,6 +39,30 @@ def sidecar(source, document, digest, release_status):
     if len(body) > 10_240:
         raise ValueError("Sidecar exceeds the 10 KiB Bedrock limit")
     return body
+
+
+def current_metadata(body):
+    """Project the immutable service list into Bedrock's bounded list attributes."""
+    sidecar = json.loads(body)
+    attributes = sidecar["metadataAttributes"]
+    if "services" not in attributes:
+        return body
+    services = attributes["services"]["value"]["stringListValue"]
+    if 0 < len(services) <= MAX_LIST_ITEMS:
+        return body
+    del attributes["services"]
+    for start in range(0, len(services), MAX_LIST_ITEMS):
+        key = "services" if start == 0 else f"services_{start // MAX_LIST_ITEMS + 1}"
+        attributes[key] = {
+            "value": {
+                "type": "STRING_LIST",
+                "stringListValue": services[start : start + MAX_LIST_ITEMS],
+            }
+        }
+    projected = json.dumps(sidecar, separators=(",", ":")).encode()
+    if len(projected) > 10_240:
+        raise ValueError("Projected sidecar exceeds the 10 KiB Bedrock limit")
+    return projected
 
 
 class S3Archive:
@@ -81,6 +106,16 @@ class S3Archive:
         version = f"versions/{identifier}/{digest}.md"
         version_sidecar = version + SIDECAR_SUFFIX
         if self._matches(current, digest) and self._matches(current_sidecar, digest):
+            if current_metadata(metadata) != metadata:
+                # Migrate legacy current sidecars without replacing their first observation.
+                with self.client.get_object(Bucket=self.bucket, Key=current_sidecar)[
+                    "Body"
+                ] as stream:
+                    existing = stream.read()
+                projected = current_metadata(existing)
+                if existing != projected:
+                    self._put(current_sidecar, projected, digest)
+                    return True
             return False
 
         self._put(version_sidecar, metadata, digest, immutable=True)
@@ -89,7 +124,7 @@ class S3Archive:
         response = self.client.get_object(Bucket=self.bucket, Key=version_sidecar)
         with response["Body"] as stream:
             archived_metadata = stream.read()
-        self._put(current_sidecar, archived_metadata, digest)
+        self._put(current_sidecar, current_metadata(archived_metadata), digest)
         self._put(current, body, digest)
         return True
 

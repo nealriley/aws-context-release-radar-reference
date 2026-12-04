@@ -153,6 +153,34 @@ class MemoryS3:
         self.writes.append(Key)
 
 
+@pytest.mark.parametrize("size", [0, 11, 21])
+def test_current_service_lists_migrate_without_changing_history(size):
+    store = MemoryS3()
+    archive = S3Archive(store, "example")
+    services = [f"service-{i}" for i in range(size)]
+    item = source("/briefing", "event_briefing", "html_json_ld", services=services)
+    doc = Document("# Briefing\n", None, 100, None)
+    body, digest, original = encode_document(item, doc)
+    key = "current/briefing.md.metadata.json"
+    assert archive.write("briefing", body, digest, original)
+    projected = store.objects[key][0]
+    attributes = json.loads(projected)["metadataAttributes"]
+    chunks = [
+        v["value"]["stringListValue"]
+        for k, v in attributes.items()
+        if k.startswith("services")
+    ]
+    assert all(1 <= len(chunk) <= 10 for chunk in chunks)
+    assert [s for chunk in chunks for s in chunk] == services
+    store.objects[key] = original, store.objects[key][1]
+    store.writes.clear()
+    assert archive.write("briefing", body, digest, original)
+    assert not archive.write("briefing", body, digest, original)
+    assert store.writes == [key]
+    assert store.objects[key][0] == projected
+    assert store.objects[f"versions/briefing/{digest}.md.metadata.json"][0] == original
+
+
 def test_s3_archive_is_idempotent_and_repairs_interrupted_publication():
     store = MemoryS3()
     archive = S3Archive(store, "example")
