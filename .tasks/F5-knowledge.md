@@ -3,7 +3,7 @@
 - [x] Define and synthesize the `Knowledge` stack: Bedrock Managed KB, managed embeddings, read-only S3 service role and managed S3 connector over `current/`.
 - [x] Deploy `Knowledge`, run the initial sync and verify provenance on a live managed `Retrieve`.
 - [x] Repair the briefing sidecar and verify complete index coverage: 121 of 121 documents indexed.
-- [ ] Connect the KB and the project Glue catalog to AWS Context, map the published ontology and configure review for merges and grounding.
+- [x] Connect the KB and the project Glue catalog to a private AWS Context graph, map the published seed and configure review for merges and grounding.
 - [ ] Verify all retrieval operations, source citations, usage and teardown/recreation.
 
 The [managed connector](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-s3.html) uses `MANAGED_KNOWLEDGE_BASE_CONNECTOR` with S3 `connectorParameters`. It discovers adjacent `.metadata.json` files. The role can list the corpus bucket but can read objects only in `current/`. Sync is explicit so that the reader does not race an incomplete F2 publication.
@@ -27,3 +27,11 @@ The two ingestion roles in `Knowledge` are distinct from the KB's S3 reader. Bed
 Enabled Glue discovery in `us-east-1` and verified `OPTED_IN`. Deployed both ingestion roles. The private `release-radar-documents` connection is `ACTIVE` with caller-based query permissions. No agent context exists yet.
 
 Context rejected the working Athena catalog `catalog/managed-context-facts`: its API accepts only the root Glue catalog or `catalog/s3tablescatalog/<bucket>`. Neither the canonical parent nor the bucket child exists. No root-catalog connection was created. The [canonical S3 Tables integration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html) uses a regional parent over `bucket/*`; enabling it exposes metadata for other table buckets to Glue subject to IAM. This is wider than the direct F3 catalog. Obtain approval before enabling that integration, then scope Context and the Glue ingestion role to the canonical project bucket ARN. Reuse the active document connection; create the agent context only after both connections are verified.
+
+### Private graph verification (2026-12-04)
+
+After approval, `uv run python scripts/configure_facts_catalog.py --regional-integration` registered the canonical parent in `us-east-1`. The child `s3tablescatalog/managed-context-facts` exposed exactly six tables. Updated the Glue ingestion role's source restriction to that child. Reused the active document connection and created `release-radar-facts` for only the child catalog.
+
+`GetAgentContext` reported `release-radar` **ACTIVE** with both mappings. The KB uses the published Release Radar seed. Glue uses the full AWS-managed ontology ARN returned by `GetOntology(ontologyId="data")`; the short ID `data` was incorrectly treated as a custom ontology in `CreateAgentContext`. The default policy holds grounding and trace proposals. Attached a separate Cedar `forbid ... PublishChangeSet` rule for `ENTITY_RESOLUTION`, verified both policies, then enabled entity resolution. No resource-sharing policy was created.
+
+An initial keyword search returned zero hits. Started a KB sync after binding the two sources. `ExecuteSql` passed request validation with `query.sql.tables=[{"glueTableArn": ...}]` (the pinned SDK does not accept the documentation's `tableArnList`), but Context denied the call before querying Glue. Caller-based Glue access does not support this IAM Identity Center session's legacy trusted identity propagation. No account sign-in setting was changed. The SQL and agentic retrieval acceptance checks remain open.
