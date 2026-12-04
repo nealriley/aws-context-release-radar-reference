@@ -17,6 +17,7 @@ dev = [
     "aws-cdk-lib>=2,<3",
     "constructs>=10,<11",
     "jsonschema[format]>=4,<5",
+    "markdown-it-py>=4,<5",
     "pytest>=8",
     "rdflib>=7,<8",
     "ruff>=0.11",
