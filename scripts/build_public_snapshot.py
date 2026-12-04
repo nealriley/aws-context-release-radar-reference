@@ -48,6 +48,7 @@ def main():
         ):
             value = attributes[field]["value"]
             citation[field] = value.get("stringValue", value.get("numberValue"))
+        report = verified.get(identifier)
         rows.append(
             {
                 "id": identifier,
@@ -55,18 +56,16 @@ def main():
                 "status": announcement["release_status"],
                 "regions": announcement["region_examples"],
                 "citation": citation,
+                "graph_citation_verified": bool(
+                    report and all(report.get(k) == v for k, v in citation.items())
+                ),
             }
         )
-        report = verified.get(identifier)
-        rows[-1]["graph_citation_verified"] = bool(
-            report and all(report.get(k) == v for k, v in citation.items())
-        )
     root = Path("build/public-poc")
+    snapshot = json.dumps(rows, separators=(",", ":"))
     for name in ("site", "tool"):
         (root / name).mkdir(parents=True, exist_ok=True)
-        (root / name / "announcements.json").write_text(
-            json.dumps(rows, separators=(",", ":"))
-        )
+        (root / name / "announcements.json").write_text(snapshot)
     shutil.copyfile("src/mcp_server/public_search.py", root / "tool/handler.py")
     shutil.copyfile("web/index.html", root / "site/index.html")
     print(f"Built {len(rows)} cited announcements")

@@ -27,6 +27,20 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked pytest
       - run: npx --no-install cdk synth --no-lookups --quiet
+      - name: Synthesize the public stack with an offline snapshot
+        run: |
+          assets=$(mktemp -d)
+          mkdir "$assets/site" "$assets/tool"
+          cp web/index.html "$assets/site/"
+          cp src/mcp_server/public_search.py "$assets/tool/handler.py"
+          echo '[]' > "$assets/site/announcements.json"
+          cp "$assets/site/announcements.json" "$assets/tool/"
+          npx --no-install cdk synth PublicRadar --no-lookups --quiet -c "publicAsset=$assets"
+          touch "$assets/site/unexpected.txt"
+          if npx --no-install cdk synth PublicRadar --no-lookups --quiet -c "publicAsset=$assets"; then
+            echo "Unexpected file accepted in public snapshot" >&2
+            exit 1
+          fi
       - name: Synthesize and verify the budget alert
         run: |
           subscriber="ci-subscriber$(printf '\100')example.invalid"

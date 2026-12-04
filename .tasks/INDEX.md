@@ -136,16 +136,16 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F5. Knowledge layer: Managed KB and AWS Context
 **Outcome:** a live agent context over both ingestion paths that answers search, traverse, agentic-retrieve and SQL queries with provenance.
 
-- [ ] CDK `Knowledge` stack (or scripted, where CDK/CloudFormation support lags):
+- [x] CDK `Knowledge` stack (or scripted, where CDK/CloudFormation support lags):
   - Bedrock **Managed** KB with an S3 connector over the F2 bucket, and sync
   - IAM roles: ingestion and access
-- [ ] Context connections:
+- [x] Context connections:
   - `BEDROCK_KNOWLEDGE_BASE` (documents)
   - `GLUE_DATA_CATALOG` (F3 tables)
-- [ ] Agent context: ontology mapping (F4), entity resolution on, and a curation policy. Auto-apply ingestion; hold merges and grounding for review at first.
+- [x] Agent context: ontology mapping (F4), entity resolution on, and a curation policy. Auto-apply ingestion; hold merges and grounding for review at first.
 - [ ] Verify each retrieval operation. Record agent-unit usage per operation type (feeds F8).
-- [ ] Confirm the provenance metadata survives into Context results, and how citations come back.
-- [ ] Teardown script (graph storage bills hourly).
+- [x] Confirm the provenance metadata survives into Context results, and how citations come back.
+- [x] Teardown script (graph storage bills hourly).
 
 **Done when:** a scripted smoke test answers 5 demo questions through `AgenticRetrieve` and `ExecuteSql` with source URLs, and teardown and recreate works.
 
@@ -171,8 +171,8 @@ These can run in parallel once F0 lands: **F1**, **F4**, **F6 (mock)** and **F8 
 ## F7. Public hosting
 **Outcome:** a public, credential-free MCP URL that's safe to leave running.
 
-- [ ] Decide the runtime: AgentCore Runtime (behind the Gateway) or Lambda. Record it as a decision.
-- [ ] AgentCore Gateway with `authorizerType=NONE`, our server as the only target. **Never** expose the raw `context___*` tools.
+- [x] Decide the runtime: AgentCore Runtime (behind the Gateway) or Lambda. Record it as a decision.
+- [x] AgentCore Gateway with `authorizerType=NONE`, our server as the only target. **Never** expose the raw `context___*` tools.
 - [ ] WAF on the Gateway: IP rate-based rules and managed rule groups. Gateway rate limits.
 - [ ] Budget circuit breaker: when daily agent-units or spend pass a threshold, `ask` is disabled and cached/SQL tools still work.
 - [ ] Logs and metrics dashboard (requests, errors, units, cost per answered question).

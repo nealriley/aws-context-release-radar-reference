@@ -71,6 +71,8 @@ Use an approved recipient and budget limit. The generated template and CDK assem
 2. Create `task/<ID>-<slug>` and add a checklist and working notes in `.tasks/<ID>-<slug>.md`. Record design decisions in `docs/decisions.md`.
 3. Open a PR to `main`. Link it in the notes and mark the family `done` once its criteria are met.
 
+For maintainer-authorized work, review the final diff and wait for CI on the latest commit before merging. Routine PRs do not require a separate check-in with the maintainer. This applies to repository changes; merging a PR does not authorize a deployment.
+
 Follow the hard rules in [CLAUDE.md](CLAUDE.md). Keep account IDs, SSO URLs, email addresses, credentials and fetched AWS corpus content out of tracked files, commits, PRs and issues. Use placeholders in examples and keep private notes in the ignored `CLAUDE.local.md`. The hook and CI check scan file contents from the Git index, including staged changes. Review contributions for credentials and corpus content before publishing.
 
 ## Document ingestion
