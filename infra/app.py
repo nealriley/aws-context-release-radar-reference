@@ -32,6 +32,7 @@ def main():
     CfnOutput(storage, "DocumentBucketName", value=bucket.bucket_name)
     add_fact_storage(Stack(app, "Facts", env=environment))
     add_document_knowledge_base(Stack(app, "Knowledge", env=environment), bucket)
+    add_document_knowledge_base(Stack(app, "CorpusKnowledge", env=environment), bucket, kb_name="release-radar-corpus")
     for name in ("Service", "Edge"):
         Stack(app, name, env=environment)
 

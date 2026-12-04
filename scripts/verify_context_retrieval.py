@@ -4,9 +4,12 @@ import argparse
 import json
 from pathlib import Path
 from time import monotonic
+from urllib.parse import unquote
 
 import boto3
 from botocore.config import Config
+
+from ingest.sources import DOCUMENT_TYPES
 
 QUESTIONS = {
     "aws-context-is-now-generally-available": "Where was AWS Context generally available at launch?",
@@ -29,13 +32,13 @@ def main():
         item
         for page in client.get_paginator("list_agent_contexts").paginate()
         for item in page["items"]
-        if item["name"] == "release-radar"
+        if item["name"] == "release-radar-corpus"
     ]
     graph = context["id"]
     knowledge = {
         o["OutputKey"]: o["OutputValue"]
         for o in session.client("cloudformation").describe_stacks(
-            StackName="Knowledge"
+            StackName="CorpusKnowledge"
         )["Stacks"][0]["Outputs"]
     }
     sources = {
@@ -56,9 +59,65 @@ def main():
         o["OutputValue"] for o in outputs if o["OutputKey"] == "DocumentBucketName"
     )
     s3 = session.client("s3")
+    agent = session.client("bedrock-agent")
+    kb_id = knowledge["KnowledgeBaseId"]
+    ds_id = knowledge["DocumentDataSourceId"]
+    kb_arn = agent.get_knowledge_base(knowledgeBaseId=kb_id)["knowledgeBase"][
+        "knowledgeBaseArn"
+    ]
+    graph_mappings = client.get_agent_context(agentContextId=graph)[
+        "connectionMappings"
+    ]
+    mapped = [
+        client.get_connection(connectionId=m["connectionId"].split("/")[-1])[
+            "dataSource"
+        ]
+        for m in graph_mappings
+    ]
+    catalog_arn = session.client("glue").get_catalog(
+        CatalogId="s3tablescatalog/managed-context-facts"
+    )["Catalog"]["ResourceArn"]
+    if sorted(s["location"]["arn"] for s in mapped) != sorted([kb_arn, catalog_arn]):
+        raise RuntimeError(
+            "Graph mappings do not match the dedicated KB and facts catalog"
+        )
+    allowed = {
+        f"s3://{bucket}/current/{i}.md"
+        for i, v in registry["sources"].items()
+        if v["type"] in DOCUMENT_TYPES
+    }
+    documents = [
+        d
+        for page in agent.get_paginator("list_knowledge_base_documents").paginate(
+            knowledgeBaseId=kb_id, dataSourceId=ds_id
+        )
+        for d in page["documentDetails"]
+    ]
+    if {d["identifier"]["s3"]["uri"] for d in documents} != allowed or any(
+        d["status"] != "INDEXED" for d in documents
+    ):
+        raise RuntimeError("Indexed inventory does not match the registered documents")
+
+    def document_uri(item):
+        uri = item.get("documentId")
+        node = item.get("nodeId", "")
+        if node.startswith("document:"):
+            prefix = f"{kb_id}:{ds_id}:"
+            decoded = unquote(node.removeprefix("document:"))
+            if not decoded.startswith(prefix):
+                raise RuntimeError(
+                    "Graph document node is outside the dedicated connector"
+                )
+            uri = decoded.removeprefix(prefix)
+        if uri is not None and uri not in allowed:
+            raise RuntimeError("Unregistered graph document reference")
+        return uri
+
     hits = client.search_agent_context(
         agentContextId=graph, query="AWS Context", searchType="AUTO", maxResults=10
     )
+    for hit in hits["items"]:
+        document_uri(hit)
     node = next(hit["nodeId"] for hit in hits["items"] if hit.get("nodeId"))
     neighbors = client.traverse_agent_context(
         agentContextId=graph,
@@ -76,6 +135,8 @@ def main():
     )
     if neighbors.get("authorizationRequired"):
         raise RuntimeError("Traversal requires additional authorization")
+    for hit in neighbors["items"]:
+        document_uri(hit)
 
     failed = []
     for identifier in dict.fromkeys(args.question or QUESTIONS):
@@ -94,7 +155,7 @@ def main():
             retrievalConfiguration={"maxIterations": 4},
         )
         refs = {
-            ref.get("documentId")
+            document_uri(ref)
             for citation in result.get("citations", [])
             for ref in citation["references"]
         }
