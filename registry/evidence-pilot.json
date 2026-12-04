@@ -1,0 +1,60 @@
+{
+  "observed_on": "2026-12-04",
+  "packets": [
+    {
+      "announcement": "aws-context-is-now-generally-available",
+      "subject": "context",
+      "relationship": "announces_service_status",
+      "object": "ga",
+      "claim_source": "announcement_source",
+      "technical_source": "docs-context-latest-userguide-what-is-service-md",
+      "technical_locator": "What is AWS Context and how it works",
+      "technical_source_bytes_sha256": "8262b6d2f38c1be25e8b7aee18984cc324a0db41dd9d64a2b68661c214034422",
+      "scope_note": "The dated announcement supports launch status. The service overview describes the product; use pricing dimensions for prices."
+    },
+    {
+      "announcement": "aws-assurance-ga",
+      "subject": "assurance",
+      "relationship": "announces_service_status",
+      "object": "ga",
+      "claim_source": "announcement_source",
+      "technical_source": "docs-assurance-latest-userguide-what-is-service-md",
+      "technical_locator": "Features of AWS Assurance",
+      "technical_source_bytes_sha256": "3949c2fee6c01b2a7b6bea113f12d5ede16682fdcd9e7faec0a3cec095efe023",
+      "scope_note": "The launch links to the docs landing page and a Security Blog post. Distinguish technical guidance from launch commentary."
+    },
+    {
+      "announcement": "amazon-athena-now-powered-by-duckdb",
+      "subject": "athena-duckdb",
+      "relationship": "partOf",
+      "object": "athena",
+      "claim_source": "technical_source",
+      "technical_source": "docs-athena-latest-ug-use-duckdb-md",
+      "technical_locator": "How it works",
+      "technical_source_bytes_sha256": "40ba84572bb0a5d2bc155a1b26a8182d1086b8e1a223d9b88ec7d45b60a4b54e",
+      "scope_note": "The capability belongs to Athena. Its launch preview status does not apply to Athena as a whole or to the separate Redshift DuckDB extension."
+    },
+    {
+      "announcement": "amazon-ec2-c9gd-instances-additional-regions",
+      "subject": "ec2-c9gd",
+      "relationship": "expands_regional_availability",
+      "object": ["eu-west-1", "eu-south-2"],
+      "claim_source": "announcement_source",
+      "technical_source": "docs-ec2-latest-instancetypes-instance-types-md",
+      "technical_locator": "Current generation instances",
+      "technical_source_bytes_sha256": "2cc887350b02041fabc4ec472c65d291b143f40e7e5e41e7585fef9a87d17c3c",
+      "scope_note": "The launch names the additional regions. The instance guide classifies the offering; it is not evidence of historical availability in each region."
+    },
+    {
+      "announcement": "agentcore-agent-fleet-cost-visibility",
+      "subject": "agent-registry-fleet-cost-visibility",
+      "relationship": "partOf",
+      "object": "agent-registry",
+      "claim_source": "announcement_source",
+      "technical_source": "docs-bedrock-agentcore-latest-devguide-registry-cost-observability-setup-md",
+      "technical_locator": "Prerequisites",
+      "technical_source_bytes_sha256": "ea93bdc7dcb322b716a783fe7fe75ba070a4500247ced92f6137e5a8f4cb1e02",
+      "scope_note": "Fleet estimates in Registry, session estimates in Observability, and price reductions for Evaluations are separate claims in one launch. The launch explicitly names re:Invent."
+    }
+  ]
+}

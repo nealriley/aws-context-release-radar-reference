@@ -1,10 +1,40 @@
+import csv
 import json
+import re
 from datetime import date
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
 REGISTRY_DIR = Path(__file__).resolve().parents[1] / "registry"
+
+
+def test_window_dispositions_and_pilot_sources():
+    corpus = json.loads((REGISTRY_DIR / "corpus.json").read_text())
+    known = {
+        corpus["sources"][a["announcement_source"]]["url"].rstrip("/"): key
+        for key, a in corpus["announcements"].items()
+    }
+    with (REGISTRY_DIR / "release-window.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    urls = {r["announcement_url"].rstrip("/") for r in rows}
+    assert len(urls) == len(rows)
+    assert known.keys() <= urls
+    for row in rows:
+        key = known.get(row["announcement_url"].rstrip("/"), "")
+        assert row["registry_id"] == key
+        assert row["disposition"] == ("registered" if key else "needs_event_review")
+        assert (
+            corpus["announcement_window"]["start"]
+            <= row["published_at"][:10]
+            <= corpus["announcement_window"]["end"]
+        )
+    pilot = json.loads((REGISTRY_DIR / "evidence-pilot.json").read_text())
+    for packet in pilot["packets"]:
+        announcement = corpus["announcements"][packet["announcement"]]
+        assert packet["technical_source"] in announcement["docs"]
+        assert re.fullmatch("[0-9a-f]{64}", packet["technical_source_bytes_sha256"])
+        assert packet["claim_source"] in {"announcement_source", "technical_source"}
 
 
 def test_registry():
