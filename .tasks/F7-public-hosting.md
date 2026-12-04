@@ -1,3 +1,5 @@
 # F7 web POC
 
 `PublicRadar` hosts the static browser explorer on CloudFront, with a private S3 origin. The MCP endpoint is an AgentCore Gateway with no inbound authentication, a regional WAF association, and one bounded-concurrency Lambda target. Snapshot builds explicitly allowlist public fields. The website exposes the Gateway endpoint in `connection.json`; no raw Context endpoints are published. Refresh the snapshot and redeploy to publish changes.
+
+Live verification on 2026-12-04: the [public explorer](https://d354agpjg3pb79.cloudfront.net/) served 60 cited announcements; Chrome search for `Athena preview` returned one result, the provenance disclosure expanded, and the graph-verified filter returned four results. An anonymous MCP SDK client negotiated `2025-03-26`, discovered only `radar___search_announcements`, and returned the expected cited Athena record. The Gateway reported `READY` with `NONE` authorization and an attached WAF ACL (120 requests per IP per minute). This validates the deployed rule configuration, not a load test. See [PR #30](https://github.com/nealriley/aws-context-release-radar-reference/pull/30).

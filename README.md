@@ -19,11 +19,12 @@ The product is the maintained context, not the MCP endpoint. MCP is just the int
 
 ### Open the public explorer
 
-Use the `WebsiteUrl` output of the `PublicRadar` stack. Search by service, release status or region; expand a card to inspect the original source and provenance. The **Graph citation verified** filter selects announcements whose source version and hash matched a successful private graph retrieval. Open **Connect an MCP client** for the public streamable HTTP endpoint. The public search reads the published snapshot rather than exposing a raw Context tool or generating an answer on every request.
+[Open the live AWS Release Radar](https://d354agpjg3pb79.cloudfront.net/). For your own deployment, use the `WebsiteUrl` output of `PublicRadar`. Search by service, release status or region; expand a card to inspect the original source and provenance. The **Graph citation verified** filter selects announcements whose source version and hash matched a successful private graph retrieval. Open **Connect an MCP client** for the public streamable HTTP endpoint. The public search reads the published snapshot rather than exposing a raw Context tool or generating an answer on every request.
 
 To publish from an existing deployment, run from the repository root:
 
 ```sh
+mkdir -p build
 uv run --locked python scripts/verify_context_retrieval.py > build/verified-questions.jsonl &&
 uv run --locked python scripts/build_public_snapshot.py --verification build/verified-questions.jsonl &&
 npx --no-install cdk deploy PublicRadar -c publicAsset=build/public-poc
