@@ -6,7 +6,8 @@
 |---|---|
 | `src/ingest`, `src/facts` | Document ingestion and structured fact loaders |
 | `src/mcp_server`, `web/` | Public snapshot search tool and browser explorer |
-| `src/engine`, `src/evals`, `evals/` | Placeholders for engine adapters and comparative evaluation |
+| `src/engine` | Offline one-hop vocabulary lookup; live engine adapters remain planned |
+| `src/evals`, `evals/` | Placeholders for comparative evaluation |
 | `infra/` | Python CDK app and cost guardrails |
 | `ontology/`, `registry/` | Ontology and source metadata |
 | `tests/` | Local and CI tests |

@@ -32,6 +32,8 @@ npx --no-install cdk deploy PublicRadar -c publicAsset=build/public-poc
 
 The build reads the registered announcements and their matching S3 sidecars. Only the curated fields and official source links go into the public assets. Run `uv run --locked python scripts/verify_public_poc.py "$WEBSITE_URL"` to check the deployed page, MCP discovery and a cited search without AWS credentials.
 
+For a broader, offline view across the release window, run `uv run --locked python -m engine.vocabulary "Aurora PostgreSQL S3 Tables" --limit 3`. The [vocabulary index](registry/README.md#explore-one-layer-of-referenced-vocabulary) returns the citing announcement or guide, related service and feature pages, and their source roles. Its discovery records are separate from the public explorer’s curated releases.
+
 ## How the deployed POC works
 
 | Path | Implementation |
