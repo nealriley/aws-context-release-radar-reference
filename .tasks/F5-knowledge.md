@@ -1,10 +1,15 @@
 # F5 knowledge layer
 
 - [x] Define and synthesize the `Knowledge` stack: Bedrock Managed KB, managed embeddings, read-only S3 service role and managed S3 connector over `current/`.
-- [ ] Deploy the stack, start one ingestion job after successful F2 publication, and verify `Retrieve` returns provenance sidecars with the indexed text.
+- [x] Deploy `Knowledge`, run the initial sync and verify provenance on a live managed `Retrieve`.
+- [ ] Resolve the initial sync's one missing document (`current/reinvent-briefing.md`) and verify complete index coverage.
 - [ ] Connect the KB and the project Glue catalog to AWS Context, map the published ontology and configure review for merges and grounding.
 - [ ] Verify all retrieval operations, source citations, usage and teardown/recreation.
 
 The [managed connector](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-s3.html) uses `MANAGED_KNOWLEDGE_BASE_CONNECTOR` with S3 `connectorParameters`. It discovers adjacent `.metadata.json` files. The role can list the corpus bucket but can read objects only in `current/`. Sync is explicit so that the reader does not race an incomplete F2 publication.
 
 Preflight on 2026-12-03 found 121 Markdown documents and 121 sidecars totaling 943,201 bytes. At the researched $5/GB-month rate, that raw size corresponds to approximately $0.005/month before any minimums or other charges. One managed `Retrieve` is about $0.001. This estimate excludes the later AWS Context graph and its operations.
+
+On 2026-12-04 CloudFormation reported `CREATE_COMPLETE`. The first sync reported `COMPLETE` with 121 documents and 121 metadata files scanned, 120 indexed, and one failed. Comparing the paginated Bedrock document inventory with S3 isolated the briefing. Its Markdown object and metadata sidecar both exist; the job returned only a generic crawl failure, so the cause is not verified.
+
+One managed retrieval asking about AWS Context GA regions returned four hits, led by the registered GA announcement. All four matched their S3 sidecars on URL, retrieval time, version and normalized-content SHA-256. Three included matching publication times; the fourth was an undated documentation page, with the field absent from both sources. No text from the retrieved chunks is stored in this repository.
