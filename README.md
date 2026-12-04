@@ -59,7 +59,7 @@ See [document ingestion](CONTRIBUTING.md#document-ingestion) to validate the cor
 
 ## Content and licensing note
 
-This repository holds **code, the source registry, the ontology and evaluation sets only**. It doesn't redistribute AWS
+The repository contains project code, configuration, research notes, source metadata and the ontology. It doesn't redistribute fetched AWS
 content. Each deployment fetches its own corpus into its own S3 bucket. AWS documentation is CC-BY-SA-4.0. Other AWS
 web content is subject to the [AWS Site Terms](https://aws.amazon.com/terms/).
 

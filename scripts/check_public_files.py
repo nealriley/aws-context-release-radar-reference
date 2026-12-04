@@ -3,6 +3,8 @@
 import subprocess
 
 RULES = {
+    "AWS access key ID": r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",
+    "private key material": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
     "AWS account ID": (
         # Package locks can contain digit runs inside integrity hashes.
         r'(?:sha256:[a-f0-9]{64}(?=")|files[.]pythonhosted[.]org/packages/'

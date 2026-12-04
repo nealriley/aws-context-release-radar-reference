@@ -5,8 +5,8 @@
 | Path | Contents |
 |---|---|
 | `src/ingest`, `src/facts` | Document ingestion and structured fact loaders |
-| `src/engine`, `src/mcp_server` | Knowledge adapter and curated MCP interface |
-| `src/evals`, `evals/` | Evaluation code and question sets |
+| `src/mcp_server`, `web/` | Public snapshot search tool and browser explorer |
+| `src/engine`, `src/evals`, `evals/` | Placeholders for engine adapters and comparative evaluation |
 | `infra/` | Python CDK app and cost guardrails |
 | `ontology/`, `registry/` | Ontology and source metadata |
 | `tests/` | Local and CI tests |

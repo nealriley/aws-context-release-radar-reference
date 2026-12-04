@@ -36,6 +36,12 @@ jobs:
           echo '[]' > "$assets/site/announcements.json"
           cp "$assets/site/announcements.json" "$assets/tool/"
           npx --no-install cdk synth PublicRadar --no-lookups --quiet -c "publicAsset=$assets"
+          echo '[{}]' > "$assets/tool/announcements.json"
+          if npx --no-install cdk synth PublicRadar --no-lookups --quiet -c "publicAsset=$assets"; then
+            echo "Different browser and MCP snapshots accepted" >&2
+            exit 1
+          fi
+          cp "$assets/site/announcements.json" "$assets/tool/"
           touch "$assets/site/unexpected.txt"
           if npx --no-install cdk synth PublicRadar --no-lookups --quiet -c "publicAsset=$assets"; then
             echo "Unexpected file accepted in public snapshot" >&2

@@ -61,7 +61,7 @@ def main():
     headers["MCP-Protocol-Version"] = init["protocolVersion"]
     tools = rpc(2, "tools/list", {})["tools"]
     names = [t["name"] for t in tools]
-    if len(names) != 1 or not names[0].endswith("search_announcements"):
+    if names != ["radar___search_announcements"]:
         raise RuntimeError("Gateway tool inventory does not match the public contract")
     result = rpc(
         3, "tools/call", {"name": names[0], "arguments": {"query": "athena preview"}}
@@ -69,7 +69,16 @@ def main():
     if result.get("isError"):
         raise RuntimeError("Search tool failed")
     data = json.loads(result["content"][0]["text"])
-    if not data["results"] or any(row not in rows for row in data["results"]):
+    expected = [
+        row for row in rows if row["id"] == "amazon-athena-now-powered-by-duckdb"
+    ]
+    if len(expected) != 1 or expected[0] not in data["results"]:
+        raise RuntimeError(
+            "Athena preview search did not return its registered announcement"
+        )
+    if not 1 <= len(data["results"]) <= 10 or any(
+        row not in rows for row in data["results"]
+    ):
         raise RuntimeError("MCP results do not match the published browser snapshot")
     print(
         f"{len(rows)} announcements; {len(tools)} public tool; {len(data['results'])} matching cited results"
