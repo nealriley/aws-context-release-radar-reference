@@ -32,28 +32,15 @@ npx --no-install cdk deploy PublicRadar -c publicAsset=build/public-poc
 
 The build reads the registered announcements and their matching S3 sidecars. Only the curated fields and official source links go into the public assets. Run `uv run --locked python scripts/verify_public_poc.py "$WEBSITE_URL"` to check the deployed page, MCP discovery and a cited search without AWS credentials.
 
-## Architecture (proposed)
+## How the deployed POC works
 
-```
-Sources                Ingestion                 Storage              Knowledge                 Service / Consumption
-─────────              ─────────                 ───────              ─────────                 ─────────────────────
-What's New JSON  ┐                               S3 (versioned)       Bedrock Managed KB ──┐
-News Blog RSS    ├──► fetch → normalise →  ──►   markdown + .metadata ──► (documents)       │
-re:Invent brief  │    dedupe → version            sidecars                                  ├─► AWS Context ─► our MCP server ─► AgentCore Gateway ─► any agent
-Docs (.md)       ┘                                                                          │   agent context    (curated,        (no-auth + WAF,
-Price List API   ┐                               S3 Tables  ────────────► Glue catalog ─────┘   + ontology       read-only,        rate limits)
-Regional table   ├──► load structured facts ──►  (prices, regions,       (free to graph,                         citations)
-SSM params       ┘                                status, sources)        ExecuteSql)
-```
-
-| Layer | Implementation |
+| Path | Implementation |
 |---|---|
-| Sources | AWS What's New, News Blog, re:Invent briefing, docs (markdown), Price List API, regional table, SSM |
-| Ingestion | Python pipeline: discovery, fetch, normalise, dedupe, content hashing, provenance sidecars |
-| Storage | S3 (documents, versioned) and S3 Tables (structured facts) |
-| Knowledge | Bedrock Managed Knowledge Base and AWS Context (graph, ontology, curation) |
-| Service | Engine-independent tool layer, cross-account federation, caching, budget controls |
-| Consumption | Public read-only MCP via AgentCore Gateway; private MCP for customer deployments |
+| Documents | The ingestion pipeline writes normalized Markdown and provenance sidecars to S3. The dedicated Bedrock Managed KB indexes the 121 registered documents. |
+| Structured facts | Six Iceberg tables hold services, announcements, sources, availability, release status and prices. Athena and the private application role can query them. Price coverage is sampled, not a complete inventory of SKUs. |
+| Private graph | AWS Context maps the dedicated KB and the project’s Glue catalog. A bounded smoke test checks the source inventory and resolves graph citations against the registered documents. |
+| Public snapshot | The build joins 60 curated announcement records to their matching sidecars. Successful graph checks can mark individual citations as verified. Publishing is explicit; a private ingestion run does not update the public site. |
+| Public access | CloudFront serves the browser explorer. AgentCore Gateway exposes one read-only Lambda tool, `search_announcements`, over the same snapshot. The gateway has an IP rate rule; the public function has no graph or KB read permissions. |
 
 Design decisions are in [docs/decisions.md](docs/decisions.md). Research and citations are in [docs/research/](docs/research/).
 
@@ -63,9 +50,9 @@ See [document ingestion](CONTRIBUTING.md#document-ingestion) to validate the cor
 
 | | Deliverable | Status |
 |---|---|---|
-| M1 | Verified AWS service access, pricing, working ingestion | 🟡 Access and pricing verified; ingestion not started |
-| M2 | Graph-backed retrieval with a conventional retrieval baseline | ⚪ |
-| M3 | Public MCP demonstrator with citations and usage instrumentation | ⚪ |
+| M1 | Verified AWS service access, pricing, working ingestion | Working document and structured-fact ingestion |
+| M2 | Graph-backed retrieval with a conventional retrieval baseline | Private graph and managed retrieval verified; comparative evaluation pending |
+| M3 | Public MCP demonstrator with citations and usage instrumentation | Public browser and MCP search live; unit-cost instrumentation pending |
 | M4 | Private sandbox-account graph and customer-specific queries | ⚪ |
 | M5 | Repeatable customer-account deployment and lifecycle | ⚪ |
 | M6 | Commercial packaging from measured unit economics | ⚪ |

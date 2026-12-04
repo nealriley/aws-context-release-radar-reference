@@ -13,6 +13,22 @@ from aws_cdk import aws_wafv2 as waf
 
 def add_public_poc(stack, asset):
     root = Path(asset)
+    # CDK uploads entire directories. Reject stale or unexpected build output
+    # rather than publishing it (or silently deleting someone's local files).
+    for folder, expected in (
+        ("site", {"index.html", "announcements.json"}),
+        ("tool", {"handler.py", "announcements.json"}),
+    ):
+        directory = root / folder
+        entries = list(directory.iterdir())
+        if (
+            directory.is_symlink()
+            or {p.name for p in entries} != expected
+            or any(p.is_symlink() or not p.is_file() for p in entries)
+        ):
+            raise ValueError(
+                f"{directory} must contain only {sorted(expected)} as regular files"
+            )
     target = lambda_.Function(
         stack,
         "Search",
