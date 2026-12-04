@@ -37,6 +37,30 @@ def test_window_dispositions_and_pilot_sources():
         assert packet["claim_source"] in {"announcement_source", "technical_source"}
 
 
+def test_submitted_release_reconciliation():
+    def read_csv(name):
+        with (REGISTRY_DIR / name).open(newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    inventory = {row["announcement_url"]: row for row in read_csv("release-window.csv")}
+    submissions = read_csv("submitted-release-links.csv")
+    assert len({row["url"] for row in submissions}) == len(submissions)
+    matched = set()
+    for row in submissions:
+        if row["directory_match"] == "matched":
+            assert row["registry_id"] == inventory[row["url"]]["registry_id"]
+            assert row["event_mention_in_directory_body"] in {"true", "false"}
+            matched.add(row["url"])
+        else:
+            assert row["directory_match"] == "redirect_mismatch"
+            assert row["url"] not in inventory and not row["registry_id"]
+    leads = read_csv("submitted-source-leads.csv")
+    assert len({(r["announcement_url"], r["linked_url"]) for r in leads}) == len(leads)
+    for lead in leads:
+        assert lead["announcement_url"] in matched
+        assert lead["source_role_candidate"] in {"technical_docs", "blog", "pricing"}
+
+
 def test_registry():
     schema = json.loads((REGISTRY_DIR / "schema.json").read_text())
     corpus = json.loads((REGISTRY_DIR / "corpus.json").read_text())
